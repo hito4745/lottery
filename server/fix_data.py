@@ -11,7 +11,11 @@ import os
 from database import init_database, get_data_count
 from lottery_fetcher import LotteryFetcher
 
-DB_PATH = os.path.join(os.path.dirname(__file__), 'lottery.db')
+# 数据库文件路径（与 database.py 保持一致）
+if os.environ.get('LOTTERY_DB_PATH'):
+    DB_PATH = os.environ.get('LOTTERY_DB_PATH')
+else:
+    DB_PATH = os.path.join(os.path.dirname(__file__), 'lottery.db')
 
 
 def check_and_fix_data():

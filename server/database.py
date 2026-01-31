@@ -11,7 +11,13 @@ import os
 from datetime import datetime
 
 # 数据库文件路径
-DB_PATH = os.path.join(os.path.dirname(__file__), 'lottery.db')
+# 优先使用环境变量指定的路径，否则使用默认路径
+# 生产环境建议设置 LOTTERY_DB_PATH 环境变量，将数据库放在代码目录外
+# 例如: export LOTTERY_DB_PATH=/root/lottery_data/lottery.db
+if os.environ.get('LOTTERY_DB_PATH'):
+    DB_PATH = os.environ.get('LOTTERY_DB_PATH')
+else:
+    DB_PATH = os.path.join(os.path.dirname(__file__), 'lottery.db')
 
 
 def get_connection():

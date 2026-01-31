@@ -8,7 +8,7 @@ App({
     // 开发环境使用本地地址，生产环境需要替换为实际服务器地址
     // 真机调试时，需要使用电脑的局域网IP（手机和电脑需在同一WiFi下）
     // 生产环境需要部署到有公网IP的服务器，并配置HTTPS
-    apiBaseUrl: 'http://localhost:5000',
+    apiBaseUrl: 'http://182.254.156.79:5000',
     
     // 彩票配置
     lotteryConfig: {
