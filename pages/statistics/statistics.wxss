@@ -1,0 +1,436 @@
+/* pages/statistics/statistics.wxss */
+.page-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #F8F9FA;
+}
+
+/* 彩票类型切换 */
+.lottery-tabs {
+  display: flex;
+  background: #FFFFFF;
+  padding: 16rpx 24rpx;
+  gap: 16rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 12rpx;
+  background: #F5F5F5;
+}
+
+.tab-item.active {
+  background: linear-gradient(135deg, #E63946 0%, #C1121F 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* 期数选择 */
+.count-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.count-label {
+  font-size: 26rpx;
+  color: #666;
+  margin-right: 16rpx;
+}
+
+.count-options {
+  display: flex;
+  gap: 12rpx;
+}
+
+.count-item {
+  padding: 12rpx 24rpx;
+  background: #F5F5F5;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.count-item.active {
+  background: linear-gradient(135deg, #E63946 0%, #C1121F 100%);
+  color: #FFFFFF;
+}
+
+/* 统计滚动区 */
+.stats-scroll {
+  flex: 1;
+  padding: 20rpx 24rpx;
+}
+
+/* 统计卡片 */
+.stats-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.card-subtitle {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.card-content {
+  padding: 24rpx;
+}
+
+/* 比例条 */
+.ratio-bar {
+  display: flex;
+  height: 48rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.ratio-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+  transition: width 0.5s ease;
+}
+
+.ratio-item.odd {
+  background: linear-gradient(135deg, #E63946 0%, #C1121F 100%);
+}
+
+.ratio-item.even {
+  background: linear-gradient(135deg, #457B9D 0%, #1D3557 100%);
+}
+
+.ratio-item.small {
+  background: linear-gradient(135deg, #2A9D8F 0%, #264653 100%);
+}
+
+.ratio-item.big {
+  background: linear-gradient(135deg, #F4A261 0%, #E76F51 100%);
+}
+
+/* 比例详情 */
+.ratio-detail {
+  display: flex;
+  justify-content: space-around;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.detail-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 4rpx;
+}
+
+.detail-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 和值概览 */
+.sum-overview {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 24rpx;
+}
+
+.sum-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 32rpx;
+  background: #F8F9FA;
+  border-radius: 12rpx;
+}
+
+.sum-item.highlight {
+  background: linear-gradient(135deg, #FFE5E7 0%, #FFF0F1 100%);
+}
+
+.sum-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.sum-item.highlight .sum-value {
+  color: #E63946;
+}
+
+.sum-label {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+/* 分布列表 */
+.distribution-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.dist-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.dist-label {
+  width: 80rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.dist-bar-wrap {
+  flex: 1;
+  height: 24rpx;
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.dist-bar {
+  height: 100%;
+  background: linear-gradient(135deg, #E63946 0%, #C1121F 100%);
+  border-radius: 12rpx;
+  transition: width 0.5s ease;
+}
+
+.dist-value {
+  width: 140rpx;
+  font-size: 22rpx;
+  color: #666;
+  text-align: right;
+}
+
+/* 区间列表 */
+.zone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.zone-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.zone-header {
+  width: 140rpx;
+}
+
+.zone-name {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.zone-range {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.zone-bar-wrap {
+  flex: 1;
+  height: 28rpx;
+  background: #F5F5F5;
+  border-radius: 14rpx;
+  overflow: hidden;
+}
+
+.zone-bar {
+  height: 100%;
+  background: linear-gradient(135deg, #457B9D 0%, #1D3557 100%);
+  border-radius: 14rpx;
+}
+
+.zone-value {
+  width: 80rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333;
+  text-align: right;
+}
+
+/* 连号分析 */
+.consecutive-wrap {
+  display: flex;
+  justify-content: space-around;
+}
+
+.consecutive-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.consecutive-circle {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12rpx;
+}
+
+.consecutive-item.has .consecutive-circle {
+  background: linear-gradient(135deg, #FFE5E7 0%, #FFF0F1 100%);
+  border: 4rpx solid #E63946;
+}
+
+.consecutive-item.no .consecutive-circle {
+  background: linear-gradient(135deg, #E8F4F8 0%, #F0F8FF 100%);
+  border: 4rpx solid #457B9D;
+}
+
+.consecutive-percent {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.consecutive-item.has .consecutive-percent {
+  color: #E63946;
+}
+
+.consecutive-item.no .consecutive-percent {
+  color: #457B9D;
+}
+
+.consecutive-label {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.consecutive-count {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 跨度分析 */
+.span-wrap {
+  display: flex;
+  justify-content: space-around;
+}
+
+.span-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 40rpx;
+  background: #F8F9FA;
+  border-radius: 12rpx;
+}
+
+.span-item.highlight {
+  background: linear-gradient(135deg, #E6F4F1 0%, #F0FFF8 100%);
+}
+
+.span-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.span-item.highlight .span-value {
+  color: #2A9D8F;
+}
+
+.span-label {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+/* 频率列表 */
+.frequency-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.freq-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.freq-ball {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.freq-ball.red {
+  background: linear-gradient(135deg, #E63946 0%, #C1121F 100%);
+}
+
+.freq-bar-wrap {
+  flex: 1;
+  height: 20rpx;
+  background: #F5F5F5;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.freq-bar {
+  height: 100%;
+  background: linear-gradient(135deg, #E63946 0%, #C1121F 100%);
+  border-radius: 10rpx;
+}
+
+.freq-count {
+  width: 140rpx;
+  font-size: 22rpx;
+  color: #666;
+  text-align: right;
+}
+
+/* 底部间距 */
+.bottom-space {
+  height: 40rpx;
+}

@@ -1,0 +1,3 @@
+<view class="chart-panel">
+  <ec-canvas id="{{canvasId}}" canvas-id="{{canvasId}}" ec="{{ec}}"></ec-canvas>
+</view>

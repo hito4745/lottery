@@ -1,0 +1,117 @@
+<!-- pages/trend/trend.wxml -->
+<view class="page-container">
+  <!-- 顶部彩票类型切换 -->
+  <view class="lottery-tabs">
+    <view class="tab-item {{currentLottery === 'ssq' ? 'active' : ''}}" 
+          bindtap="switchLottery" data-type="ssq">
+      <text>双色球</text>
+    </view>
+    <view class="tab-item {{currentLottery === 'dlt' ? 'active' : ''}}" 
+          bindtap="switchLottery" data-type="dlt">
+      <text>大乐透</text>
+    </view>
+  </view>
+
+  <!-- 控制栏 -->
+  <view class="control-bar">
+    <view class="control-left">
+      <view class="ball-tabs">
+        <view class="ball-tab {{activeTab === 'red' ? 'active red' : ''}}" 
+              bindtap="switchTab" data-tab="red">
+          {{currentLottery === 'ssq' ? '红球' : '前区'}}
+        </view>
+        <view class="ball-tab {{activeTab === 'blue' ? 'active blue' : ''}}" 
+              bindtap="switchTab" data-tab="blue">
+          {{currentLottery === 'ssq' ? '蓝球' : '后区'}}
+        </view>
+      </view>
+    </view>
+    <view class="control-right">
+      <view class="missing-toggle {{showMissing ? 'active' : ''}}" bindtap="toggleMissing">
+        <text>遗漏值</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 期数选择 -->
+  <view class="count-selector">
+    <text class="selector-label">显示期数：</text>
+    <view class="count-options">
+      <view class="count-item {{displayCount === item ? 'active' : ''}}" 
+            wx:for="{{countOptions}}" wx:key="*this"
+            bindtap="changeCount" data-count="{{item}}">
+        {{item}}期
+      </view>
+    </view>
+  </view>
+
+  <!-- 走势图表头 -->
+  <scroll-view class="trend-container" scroll-x="true" scroll-y="true" enhanced="true" show-scrollbar="false">
+    <view class="trend-table">
+      <!-- 表头 -->
+      <view class="trend-header">
+        <view class="header-cell period-cell">期号</view>
+        <block wx:if="{{activeTab === 'red'}}">
+          <view class="header-cell num-cell" 
+                wx:for="{{redBallMax}}" wx:key="*this"
+                bindtap="showNumberStats" 
+                data-num="{{index + 1}}" 
+                data-type="red">
+            {{index + 1 < 10 ? '0' + (index + 1) : index + 1}}
+          </view>
+        </block>
+        <block wx:else>
+          <view class="header-cell num-cell" 
+                wx:for="{{blueBallMax}}" wx:key="*this"
+                bindtap="showNumberStats" 
+                data-num="{{index + 1}}" 
+                data-type="blue">
+            {{index + 1 < 10 ? '0' + (index + 1) : index + 1}}
+          </view>
+        </block>
+      </view>
+
+      <!-- 数据行 -->
+      <view class="trend-row" wx:for="{{trendData}}" wx:key="period">
+        <view class="row-cell period-cell">
+          <text class="period-text">{{item.period}}</text>
+        </view>
+        <block wx:if="{{activeTab === 'red'}}">
+          <view class="row-cell num-cell {{cell.hit ? 'hit' : ''}}" 
+                wx:for="{{item.redTrend}}" wx:for-item="cell" wx:key="num">
+            <view class="cell-content" wx:if="{{cell.hit}}">
+              <view class="hit-ball red">{{cell.num < 10 ? '0' + cell.num : cell.num}}</view>
+            </view>
+            <view class="cell-content missing" wx:elif="{{showMissing}}">
+              {{cell.missing}}
+            </view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="row-cell num-cell {{cell.hit ? 'hit' : ''}}" 
+                wx:for="{{item.blueTrend}}" wx:for-item="cell" wx:key="num">
+            <view class="cell-content" wx:if="{{cell.hit}}">
+              <view class="hit-ball blue">{{cell.num < 10 ? '0' + cell.num : cell.num}}</view>
+            </view>
+            <view class="cell-content missing" wx:elif="{{showMissing}}">
+              {{cell.missing}}
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 图例说明 -->
+  <view class="legend-bar">
+    <view class="legend-item">
+      <view class="legend-ball red"></view>
+      <text>开出号码</text>
+    </view>
+    <view class="legend-item">
+      <text class="legend-num">5</text>
+      <text>遗漏期数</text>
+    </view>
+    <view class="legend-tip">点击表头号码查看详细统计</view>
+  </view>
+</view>

@@ -1,0 +1,32 @@
+// 数字格式化工具
+var formatUtil = {
+  // 格式化金额（大于10000显示为万）
+  formatAmount: function(amount) {
+    if (amount === undefined || amount === null) return '0';
+    if (amount > 10000) {
+      var wan = Math.round(amount / 10000);
+      return wan + '万';
+    }
+    return amount + '';
+  },
+  
+  // 格式化为亿元（保留2位小数）
+  toYi: function(num) {
+    if (num === undefined || num === null) return '0.00';
+    var result = num / 100000000;
+    // WXS 中实现 toFixed(2)
+    var multiplier = 100;
+    return Math.round(result * multiplier) / multiplier;
+  },
+  
+  // 补零
+  padZero: function(num) {
+    return num < 10 ? '0' + num : '' + num;
+  }
+};
+
+module.exports = {
+  formatAmount: formatUtil.formatAmount,
+  toYi: formatUtil.toYi,
+  padZero: formatUtil.padZero
+};

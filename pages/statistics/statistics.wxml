@@ -1,0 +1,211 @@
+<!-- pages/statistics/statistics.wxml -->
+<view class="page-container">
+  <!-- 顶部彩票类型切换 -->
+  <view class="lottery-tabs">
+    <view class="tab-item {{currentLottery === 'ssq' ? 'active' : ''}}" 
+          bindtap="switchLottery" data-type="ssq">
+      <text>双色球</text>
+    </view>
+    <view class="tab-item {{currentLottery === 'dlt' ? 'active' : ''}}" 
+          bindtap="switchLottery" data-type="dlt">
+      <text>大乐透</text>
+    </view>
+  </view>
+
+  <!-- 期数选择 -->
+  <view class="count-bar">
+    <text class="count-label">分析期数：</text>
+    <view class="count-options">
+      <view class="count-item {{analysisCount === item ? 'active' : ''}}" 
+            wx:for="{{countOptions}}" wx:key="*this"
+            bindtap="changeCount" data-count="{{item}}">
+        近{{item}}期
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="stats-scroll" scroll-y="true" enhanced="true">
+    <!-- 奇偶分析 -->
+    <view class="stats-card">
+      <view class="card-header">
+        <text class="card-title">🔢 奇偶分析</text>
+        <text class="card-subtitle">平均每期奇偶比 {{oddEvenStats.ratio}}</text>
+      </view>
+      <view class="card-content">
+        <view class="ratio-bar">
+          <view class="ratio-item odd" style="width: {{oddEvenStats.oddPercent}}%">
+            <text>奇数 {{oddEvenStats.oddPercent}}%</text>
+          </view>
+          <view class="ratio-item even" style="width: {{oddEvenStats.evenPercent}}%">
+            <text>偶数 {{oddEvenStats.evenPercent}}%</text>
+          </view>
+        </view>
+        <view class="ratio-detail">
+          <view class="detail-item">
+            <text class="detail-label">奇数出现</text>
+            <text class="detail-value">{{oddEvenStats.odd}}次</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">偶数出现</text>
+            <text class="detail-value">{{oddEvenStats.even}}次</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 大小分析 -->
+    <view class="stats-card">
+      <view class="card-header">
+        <text class="card-title">📊 大小分析</text>
+        <text class="card-subtitle">以{{bigSmallStats.midValue}}为界，小:大 = {{bigSmallStats.ratio}}</text>
+      </view>
+      <view class="card-content">
+        <view class="ratio-bar">
+          <view class="ratio-item small" style="width: {{bigSmallStats.smallPercent}}%">
+            <text>小号 {{bigSmallStats.smallPercent}}%</text>
+          </view>
+          <view class="ratio-item big" style="width: {{bigSmallStats.bigPercent}}%">
+            <text>大号 {{bigSmallStats.bigPercent}}%</text>
+          </view>
+        </view>
+        <view class="ratio-detail">
+          <view class="detail-item">
+            <text class="detail-label">小号(1-{{bigSmallStats.midValue}})</text>
+            <text class="detail-value">{{bigSmallStats.small}}次</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">大号({{bigSmallStats.midValue + 1}}-{{lotteryConfig.redBalls}})</text>
+            <text class="detail-value">{{bigSmallStats.big}}次</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 和值分析 -->
+    <view class="stats-card">
+      <view class="card-header">
+        <text class="card-title">➕ 和值分析</text>
+        <text class="card-subtitle">红球和值范围 {{sumStats.min}} - {{sumStats.max}}</text>
+      </view>
+      <view class="card-content">
+        <view class="sum-overview">
+          <view class="sum-item">
+            <text class="sum-value">{{sumStats.min}}</text>
+            <text class="sum-label">最小</text>
+          </view>
+          <view class="sum-item highlight">
+            <text class="sum-value">{{sumStats.avg}}</text>
+            <text class="sum-label">平均</text>
+          </view>
+          <view class="sum-item">
+            <text class="sum-value">{{sumStats.max}}</text>
+            <text class="sum-label">最大</text>
+          </view>
+        </view>
+        <view class="distribution-list">
+          <view class="dist-item" wx:for="{{sumStats.distribution}}" wx:key="label">
+            <text class="dist-label">{{item.label}}</text>
+            <view class="dist-bar-wrap">
+              <view class="dist-bar" style="width: {{item.percent}}%"></view>
+            </view>
+            <text class="dist-value">{{item.count}}期 ({{item.percent}}%)</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 区间分析 -->
+    <view class="stats-card">
+      <view class="card-header">
+        <text class="card-title">📍 区间分析</text>
+        <text class="card-subtitle">号码三分区分布</text>
+      </view>
+      <view class="card-content">
+        <view class="zone-list">
+          <view class="zone-item" wx:for="{{zoneStats}}" wx:key="label">
+            <view class="zone-header">
+              <text class="zone-name">{{item.label}}</text>
+              <text class="zone-range">({{item.range}})</text>
+            </view>
+            <view class="zone-bar-wrap">
+              <view class="zone-bar" style="width: {{item.percent}}%"></view>
+            </view>
+            <text class="zone-value">{{item.percent}}%</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 连号分析 -->
+    <view class="stats-card">
+      <view class="card-header">
+        <text class="card-title">🔗 连号分析</text>
+        <text class="card-subtitle">是否出现连续号码</text>
+      </view>
+      <view class="card-content">
+        <view class="consecutive-wrap">
+          <view class="consecutive-item has">
+            <view class="consecutive-circle">
+              <text class="consecutive-percent">{{consecutiveStats.hasPercent}}%</text>
+            </view>
+            <text class="consecutive-label">有连号</text>
+            <text class="consecutive-count">{{consecutiveStats.hasConsecutive}}期</text>
+          </view>
+          <view class="consecutive-item no">
+            <view class="consecutive-circle">
+              <text class="consecutive-percent">{{consecutiveStats.noPercent}}%</text>
+            </view>
+            <text class="consecutive-label">无连号</text>
+            <text class="consecutive-count">{{consecutiveStats.noConsecutive}}期</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 跨度分析 -->
+    <view class="stats-card">
+      <view class="card-header">
+        <text class="card-title">↔️ 跨度分析</text>
+        <text class="card-subtitle">最大号与最小号之差</text>
+      </view>
+      <view class="card-content">
+        <view class="span-wrap">
+          <view class="span-item">
+            <text class="span-value">{{spanStats.min}}</text>
+            <text class="span-label">最小跨度</text>
+          </view>
+          <view class="span-item highlight">
+            <text class="span-value">{{spanStats.avg}}</text>
+            <text class="span-label">平均跨度</text>
+          </view>
+          <view class="span-item">
+            <text class="span-value">{{spanStats.max}}</text>
+            <text class="span-label">最大跨度</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 热门号码 -->
+    <view class="stats-card">
+      <view class="card-header">
+        <text class="card-title">🔥 热门号码TOP10</text>
+        <text class="card-subtitle">{{currentLottery === 'ssq' ? '红球' : '前区'}}出现频率最高</text>
+      </view>
+      <view class="card-content">
+        <view class="frequency-list">
+          <view class="freq-item" wx:for="{{frequencyStats.red}}" wx:key="num">
+            <view class="freq-ball red">{{item.num < 10 ? '0' + item.num : item.num}}</view>
+            <view class="freq-bar-wrap">
+              <view class="freq-bar" style="width: {{item.percent * 2}}%"></view>
+            </view>
+            <text class="freq-count">{{item.count}}次 ({{item.percent}}%)</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部间距 -->
+    <view class="bottom-space"></view>
+  </scroll-view>
+</view>

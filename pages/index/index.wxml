@@ -1,0 +1,154 @@
+<!-- pages/index/index.wxml -->
+<wxs src="./index.wxs" module="util" />
+<view class="page-container">
+  <!-- 顶部彩票类型切换 -->
+  <view class="lottery-switch">
+    <view class="switch-item {{currentLottery === 'ssq' ? 'active' : ''}}" 
+          bindtap="switchLottery" data-type="ssq">
+      <view class="switch-icon">🔴</view>
+      <view class="switch-name">双色球</view>
+    </view>
+    <view class="switch-item {{currentLottery === 'dlt' ? 'active' : ''}}" 
+          bindtap="switchLottery" data-type="dlt">
+      <view class="switch-icon">🔵</view>
+      <view class="switch-name">大乐透</view>
+    </view>
+  </view>
+
+  <!-- 最新开奖卡片 -->
+  <view class="latest-card animate-fadeIn" wx:if="{{latestDraw}}">
+    <view class="latest-header">
+      <view class="latest-title">
+        <text class="lottery-name">{{lotteryConfig.name}}</text>
+        <text class="period-text">第 {{latestDraw.period}} 期</text>
+      </view>
+      <view class="draw-date">{{latestDraw.date}}</view>
+    </view>
+    
+    <view class="balls-container {{animateBalls ? 'animate' : ''}}">
+      <!-- 红球/前区 -->
+      <view class="balls-row">
+        <block wx:for="{{latestDraw.redBalls}}" wx:key="*this">
+          <view class="ball ball-large ball-red" style="animation-delay: {{index * 0.1}}s">
+            {{item < 10 ? '0' + item : item}}
+          </view>
+        </block>
+        <!-- 蓝球/后区 -->
+        <block wx:for="{{latestDraw.blueBalls}}" wx:key="*this">
+          <view class="ball ball-large ball-blue" style="animation-delay: {{(latestDraw.redBalls.length + index) * 0.1}}s">
+            {{item < 10 ? '0' + item : item}}
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="prize-info">
+      <view class="prize-item">
+        <text class="prize-label">一等奖</text>
+        <text class="prize-count">{{latestDraw.prizeInfo.first.count}} 注</text>
+        <text class="prize-amount">{{util.formatAmount(latestDraw.prizeInfo.first.amount)}}元</text>
+      </view>
+      <view class="prize-divider"></view>
+      <view class="prize-item">
+        <text class="prize-label">二等奖</text>
+        <text class="prize-count">{{latestDraw.prizeInfo.second.count}} 注</text>
+        <text class="prize-amount">{{util.formatAmount(latestDraw.prizeInfo.second.amount)}}元</text>
+      </view>
+    </view>
+
+    <view class="pool-info">
+      <text class="pool-label">奖池滚存</text>
+      <text class="pool-amount">{{util.toYi(latestDraw.poolAmount)}} 亿元</text>
+    </view>
+  </view>
+
+  <!-- 下期开奖倒计时 -->
+  <view class="countdown-card">
+    <view class="countdown-left">
+      <text class="countdown-label">下期开奖</text>
+      <text class="countdown-date">{{nextDrawDate}}</text>
+    </view>
+    <view class="countdown-right">
+      <text class="countdown-time">{{nextDrawCountdown}}</text>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="features-grid">
+    <view class="feature-item" wx:for="{{features}}" wx:key="id" 
+          bindtap="navigateTo" data-id="{{item.id}}">
+      <view class="feature-icon" style="background: {{item.color}}20;">
+        <text>{{item.icon}}</text>
+      </view>
+      <view class="feature-info">
+        <text class="feature-name">{{item.name}}</text>
+        <text class="feature-desc">{{item.desc}}</text>
+      </view>
+      <view class="feature-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 冷热号分析 -->
+  <view class="analysis-card">
+    <view class="card-title">近30期号码分析</view>
+    
+    <view class="analysis-section">
+      <view class="analysis-label">
+        <text class="label-icon hot">🔥</text>
+        <text>热号 (出现最多)</text>
+      </view>
+      <view class="analysis-balls">
+        <view class="analysis-ball-item" wx:for="{{hotNumbers}}" wx:key="num">
+          <view class="ball ball-small ball-red">{{item.num < 10 ? '0' + item.num : item.num}}</view>
+          <text class="ball-count">{{item.count}}次</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="analysis-section">
+      <view class="analysis-label">
+        <text class="label-icon cold">❄️</text>
+        <text>冷号 (出现最少)</text>
+      </view>
+      <view class="analysis-balls">
+        <view class="analysis-ball-item" wx:for="{{coldNumbers}}" wx:key="num">
+          <view class="ball ball-small ball-gray">{{item.num < 10 ? '0' + item.num : item.num}}</view>
+          <text class="ball-count">{{item.count}}次</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近开奖记录 -->
+  <view class="recent-card">
+    <view class="card-title">最近开奖</view>
+    
+    <view class="recent-list">
+      <view class="recent-item" wx:for="{{recentDraws}}" wx:key="period" 
+            wx:if="{{index > 0}}" bindtap="viewDrawDetail" data-period="{{item.period}}">
+        <view class="recent-left">
+          <text class="recent-period">{{item.period}}期</text>
+          <text class="recent-date">{{item.date}}</text>
+        </view>
+        <view class="recent-balls">
+          <block wx:for="{{item.redBalls}}" wx:for-item="num" wx:key="*this">
+            <view class="ball ball-small ball-red">{{num < 10 ? '0' + num : num}}</view>
+          </block>
+          <block wx:for="{{item.blueBalls}}" wx:for-item="num" wx:key="*this">
+            <view class="ball ball-small ball-blue">{{num < 10 ? '0' + num : num}}</view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view class="view-more" bindtap="navigateTo" data-id="history">
+      <text>查看更多</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tip">
+    <text>数据仅供参考，请理性购彩</text>
+  </view>
+</view>

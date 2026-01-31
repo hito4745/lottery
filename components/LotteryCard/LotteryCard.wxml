@@ -1,0 +1,4 @@
+<view class="lottery-card" bindtap="onTap">
+  <text class="name">{{name}}</text>
+  <text class="type">{{type}}</text>
+</view>

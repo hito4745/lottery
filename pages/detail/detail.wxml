@@ -1,0 +1,219 @@
+<!--开奖详情页面-->
+<view class="container">
+  <!-- 开奖信息卡片 -->
+  <view class="detail-card" wx:if="{{lotteryDetail}}">
+    <view class="card-header">
+      <text class="lottery-name">{{lotteryDetail.typeName}}</text>
+      <text class="period">第{{lotteryDetail.period}}期</text>
+    </view>
+    
+    <view class="winning-numbers">
+      <text class="numbers-title">开奖号码</text>
+      <view class="numbers-display">
+        <view class="number-group">
+          <view class="number red" wx:for="{{lotteryDetail.numbers}}" wx:key="*this">
+            {{item}}
+          </view>
+        </view>
+        <view class="separator" wx:if="{{lotteryDetail.blueNumber || lotteryDetail.blueNumbers}}">+</view>
+        <view class="number-group">
+          <view class="number blue" wx:if="{{lotteryDetail.blueNumber}}">
+          </view>
+            {{lotteryDetail.blueNumber}}
+          </view>
+          <view class="number blue" wx:for="{{lotteryDetail.blueNumbers}}" wx:key="*this">
+            {{item}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-info">
+      <view class="info-row">
+        <text class="info-label">开奖日期：</text>
+        <text class="info-value">{{lotteryDetail.date}}</text>
+      </view>
+      <view class="info-row" wx:if="{{lotteryDetail.prize}}">
+        <text class="info-label">奖池金额：</text>
+        <text class="info-value prize">{{lotteryDetail.prizeText}}</text>
+      </view>
+      <view class="info-row" wx:if="{{lotteryDetail.sales}}">
+        <text class="info-label">销售总额：</text>
+        <text class="info-value">{{lotteryDetail.salesText}}</text>
+      </view>
+    </view>
+
+    <view class="action-buttons">
+      <button class="action-btn primary" bindtap="cacheData">
+        <icon type="download" size="16"></icon>
+        <text>离线缓存</text>
+      </button>
+      <button class="action-btn" bindtap="shareData">
+        <icon type="share" size="16"></icon>
+        <text>分享结果</text>
+      </button>
+      <button class="action-btn" bindtap="copyNumbers">
+        <icon type="success" size="16"></icon>
+        <text>复制号码</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 趋势分析 -->
+  <view class="trend-section" wx:if="{{trendData.length > 0}}">
+    <view class="section-title">
+      <text>近期趋势</text>
+      <text class="trend-period">（近{{trendData.length}}期）</text>
+    </view>
+    
+    <!-- 趋势图表 -->
+    <view class="trend-chart">
+      <canvas class="chart-canvas" 
+              canvas-id="trendChart" 
+              disable-scroll="true"
+              bindtouchstart="onChartTouch"
+              bindtouchmove="onChartTouch"
+              bindtouchend="onChartTouch">
+      </canvas>
+    </view>
+
+    <!-- 趋势列表 -->
+    <view class="trend-list">
+      <view class="trend-item" wx:for="{{trendData}}" wx:key="period">
+        <view class="trend-header">
+          <text class="trend-period-text">第{{item.period}}期</text>
+          <text class="trend-date">{{item.date}}</text>
+        </view>
+        <view class="trend-numbers">
+          <view class="number small red" wx:for="{{item.numbers}}" wx:key="*this">
+            {{item}}
+          </view>
+          <view class="number small blue" wx:if="{{item.blueNumber}}">
+            {{item.blueNumber}}
+          </view>
+          <view class="number small blue" wx:for="{{item.blueNumbers}}" wx:key="*this">
+            {{item}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 号码分布统计 -->
+  <view class="statistics-section" wx:if="{{statistics}}">
+    <view class="section-title">
+      <text>号码分布统计</text>
+      <text class="stats-period">（近{{statistics.periodCount}}期）</text>
+    </view>
+
+    <!-- 红球统计 -->
+    <view class="stats-group" wx:if="{{statistics.redStats}}">
+      <view class="stats-title">
+        <text>红球出现频次</text>
+        <text class="stats-tip">（点击查看详情）</text>
+      </view>
+      <view class="stats-grid">
+        <view class="stats-item {{item.isHot ? 'hot' : item.isCold ? 'cold' : ''}}" 
+              wx:for="{{statistics.redStats}}" 
+              wx:key="number"
+              bindtap="showNumberDetail"
+              data-number="{{item.number}}"
+              data-type="red">
+          <text class="stats-number">{{item.number}}</text>
+          <text class="stats-count">{{item.count}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 蓝球统计 -->
+    <view class="stats-group" wx:if="{{statistics.blueStats}}">
+      <view class="stats-title">
+        <text>蓝球出现频次</text>
+      </view>
+      <view class="stats-grid blue-grid">
+        <view class="stats-item {{item.isHot ? 'hot' : item.isCold ? 'cold' : ''}}" 
+              wx:for="{{statistics.blueStats}}" 
+              wx:key="number"
+              bindtap="showNumberDetail"
+              data-number="{{item.number}}"
+              data-type="blue">
+          <text class="stats-number">{{item.number}}</text>
+          <text class="stats-count">{{item.count}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 统计说明 */
+    <view class="stats-legend">
+      <view class="legend-item">
+        <view class="legend-color hot"></view>
+        <text>热号（出现频次较高）</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-color cold"></view>
+        <text>冷号（出现频次较低）</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-color normal"></view>
+        <text>普通号码</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 相关推荐 -->
+  <view class="recommend-section" wx:if="{{relatedResults.length > 0}}">
+    <view class="section-title">
+      <text>相关期号</text>
+    </view>
+    <scroll-view class="recommend-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="recommend-item" 
+            wx:for="{{relatedResults}}" 
+            wx:key="period"
+            bindtap="goToRelatedDetail"
+            data-item="{{item}}">
+        <text class="recommend-period">第{{item.period}}期</text>
+        <view class="recommend-numbers">
+          <view class="number mini red" wx:for="{{item.numbers}}" wx:key="*this">
+            {{item}}
+          </view>
+          <view class="number mini blue" wx:if="{{item.blueNumber}}">
+            {{item.blueNumber}}
+          </view>
+        </view>
+        <text class="recommend-date">{{item.date}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<!-- 空状态 -->
+<view class="empty-state" wx:if="{{!lotteryDetail && !loading}}">
+  <icon type="info" size="40"></icon>
+  <text>未找到开奖详情</text>
+  <button class="back-btn" bindtap="goBack">返回</button>
+</view>
+
+<!-- 加载状态 -->
+<view class="loading-overlay" wx:if="{{loading}}">
+  <view class="loading-content">
+    <icon type="waiting" size="40"></icon>
+    <text>加载中...</text>
+  </view>
+</view>
+
+<!-- 号码详情弹窗 -->
+<view class="modal-overlay" wx:if="{{showNumberModal}}" bindtap="hideNumberModal">
+  <view class="modal-content" catchtap="preventClose">
+    <view class="modal-header">
+      <text class="modal-title">号码 {{selectedNumber}} 详情</text>
+      <icon type="clear" bindtap="hideNumberModal"></icon>
+    </view>
+    <view class="modal-body">
+      <view class="number-detail-info">
+        <text class="detail-text">近{{statistics.periodCount}}期出现 {{selectedNumberCount}} 次</text>
+        <text class="detail-text">出现概率：{{selectedNumberRate}}%</text>
+        <text class="detail-text">上次出现：第{{selectedNumberLastPeriod}}期</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,196 @@
+<!--候选号码生成页面-->
+<view class="container">
+  <!-- 娱乐提示 -->
+  <view class="disclaimer">
+    <icon type="warn" size="20"></icon>
+    <text class="disclaimer-text">本功能仅供娱乐参考，不构成任何投注建议。彩票具有随机性，请理性购彩。</text>
+  </view>
+
+  <!-- 彩票类型选择 -->
+  <view class="type-selection">
+    <view class="section-title">
+      <text>选择彩票类型</text>
+    </view>
+    <view class="type-grid">
+      <view class="type-card {{selectedType === item.id ? 'active' : ''}}" 
+            wx:for="{{lotteryTypes}}" 
+            wx:key="id"
+            bindtap="selectType"
+            data-type="{{item.id}}">
+        <text class="type-name">{{item.name}}</text>
+        <text class="type-code">{{item.code}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 生成设置 -->
+  <view class="generate-settings" wx:if="{{selectedType}}">
+    <view class="section-title">
+      <text>生成设置</text>
+    </view>
+    
+    <view class="settings-card">
+      <view class="setting-row">
+        <text class="setting-label">生成组数：</text>
+        <view class="number-picker">
+          <button class="picker-btn" bindtap="changeCount" data-action="minus">-</button>
+          <text class="count-display">{{generateCount}}</text>
+          <button class="picker-btn" bindtap="changeCount" data-action="plus">+</button>
+        </view>
+      </view>
+      
+      <view class="setting-row" wx:if="{{selectedType === 'ssq' || selectedType === 'dlt'}}">
+        <text class="setting-label">生成模式：</text>
+        <view class="mode-selector">
+          <view class="mode-item {{generateMode === 'random' ? 'active' : ''}}" 
+                bindtap="selectMode" 
+                data-mode="random">
+            <text>完全随机</text>
+          </view>
+          <view class="mode-item {{generateMode === 'trend' ? 'active' : ''}}" 
+                bindtap="selectMode" 
+                data-mode="trend">
+            <text>趋势分析</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="setting-row" wx:if="{{generateMode === 'trend'}}">
+        <text class="setting-label">参考期数：</text>
+        <picker mode="selector" 
+                range="{{trendOptions}}" 
+                range-key="name"
+                value="{{trendIndex}}"
+                bindchange="onTrendChange">
+          <view class="trend-picker">
+            <text>{{trendOptions[trendIndex].name}}</text>
+            <icon type="arrow" class="arrow-icon"></icon>
+          </view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <view class="generate-section" wx:if="{{selectedType}}">
+    <button class="generate-btn {{generating ? 'loading' : ''}}" 
+            bindtap="generateNumbers"
+            disabled="{{generating}}">
+      <icon wx:if="{{generating}}" type="waiting" size="20"></icon>
+      <text>{{generating ? '生成中...' : '生成候选号码'}}</text>
+    </button>
+  </view>
+
+  <!-- 生成结果 -->
+  <view class="results-section" wx:if="{{generatedNumbers.length > 0}}">
+    <view class="section-title">
+      <text>生成结果</text>
+      <text class="result-count">（{{generatedNumbers.length}}组）</text>
+    </view>
+    
+    <view class="results-list">
+      <view class="result-item" wx:for="{{generatedNumbers}}" wx:key="id">
+        <view class="result-header">
+          <text class="result-index">第{{index + 1}}组</text>
+          <view class="result-actions">
+            <button class="action-btn" bindtap="saveNumbers" data-item="{{item}}">
+              <icon type="success" size="14"></icon>
+              <text>收藏</text>
+            </button>
+            <button class="action-btn" bindtap="shareNumbers" data-item="{{item}}">
+              <icon type="share" size="14"></icon>
+              <text>分享</text>
+            </button>
+          </view>
+        </view>
+        
+        <view class="numbers-display">
+          <view class="number-group">
+            <view class="number red" wx:for="{{item.numbers}}" wx:key="*this">
+              {{item}}
+            </view>
+          </view>
+          <view class="separator" wx:if="{{item.blueNumber || item.blueNumbers}}">+</view>
+          <view class="number-group">
+            <view class="number blue" wx:if="{{item.blueNumber}}">
+              {{item.blueNumber}}
+            </view>
+            <view class="number blue" wx:for="{{item.blueNumbers}}" wx:key="*this">
+              {{item}}
+            </view>
+          </view>
+        </view>
+        
+        <view class="result-info" wx:if="{{item.confidence}}">
+          <text class="confidence">推荐指数：{{item.confidence}}%</text>
+          <text class="generate-time">生成时间：{{item.generateTime}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 批量操作 -->
+    <view class="batch-actions">
+      <button class="batch-btn" bindtap="saveAllNumbers">
+        <icon type="success" size="16"></icon>
+        <text>全部收藏</text>
+      </button>
+      <button class="batch-btn" bindtap="shareAllNumbers">
+        <icon type="share" size="16"></icon>
+        <text>分享全部</text>
+      </button>
+      <button class="batch-btn" bindtap="copyAllNumbers">
+        <icon type="success" size="16"></icon>
+        <text>复制全部</text>
+      </button>
+      <button class="batch-btn danger" bindtap="clearResults">
+        <icon type="clear" size="16"></icon>
+        <text>清空结果</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 收藏记录 -->
+  <view class="favorites-section" wx:if="{{favoriteNumbers.length > 0}}">
+    <view class="section-title">
+      <text>收藏记录</text>
+      <text class="clear-btn" bindtap="clearFavorites">清空</text>
+    </view>
+    
+    <view class="favorites-list">
+      <view class="favorite-item" wx:for="{{favoriteNumbers}}" wx:key="id">
+        <view class="favorite-numbers">
+          <view class="number small red" wx:for="{{item.numbers.numbers}}" wx:key="*this">
+            {{item}}
+          </view>
+          <view class="separator small" wx:if="{{item.numbers.blueNumber || item.numbers.blueNumbers}}">+</view>
+          <view class="number small blue" wx:if="{{item.numbers.blueNumber}}">
+            {{item.numbers.blueNumber}}
+          </view>
+          <view class="number small blue" wx:for="{{item.numbers.blueNumbers}}" wx:key="*this">
+            {{item}}
+          </view>
+        </view>
+        <view class="favorite-info">
+          <text class="favorite-time">{{item.createdAt}}</text>
+          <button class="remove-btn" bindtap="removeFavorite" data-id="{{item.id}}">
+            <icon type="clear" size="12"></icon>
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!selectedType}}">
+    <icon type="info" size="40"></icon>
+    <text>请选择彩票类型开始生成</text>
+  </view>
+</view>
+
+<!-- 加载状态 -->
+<view class="loading-overlay" wx:if="{{loading}}">
+  <view class="loading-content">
+    <icon type="waiting" size="40"></icon>
+    <text>加载中...</text>
+  </view>
+</view>

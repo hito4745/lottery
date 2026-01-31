@@ -1,0 +1,13 @@
+<view class="container">
+  <view class="header">
+    <text>设置</text>
+  </view>
+  <view class="switch">
+    <text>演示模式</text>
+    <switch checked="{{isDemoMode}}" bindchange="toggleDemoMode" />
+  </view>
+  <view class="about">
+    <text>关于</text>
+    <text>版本：1.0.0</text>
+  </view>
+</view>

@@ -1,0 +1,180 @@
+<!-- pages/generator/generator.wxml -->
+<view class="page-container">
+  <!-- 顶部彩票类型切换 -->
+  <view class="lottery-tabs">
+    <view class="tab-item {{currentLottery === 'ssq' ? 'active' : ''}}" 
+          bindtap="switchLottery" data-type="ssq">
+      <text>双色球</text>
+    </view>
+    <view class="tab-item {{currentLottery === 'dlt' ? 'active' : ''}}" 
+          bindtap="switchLottery" data-type="dlt">
+      <text>大乐透</text>
+    </view>
+  </view>
+
+  <!-- 选号模式切换 -->
+  <view class="mode-tabs">
+    <view class="mode-item {{mode === 'manual' ? 'active' : ''}}" 
+          bindtap="switchMode" data-mode="manual">
+      <text class="mode-icon">✋</text>
+      <text>手动选号</text>
+    </view>
+    <view class="mode-item {{mode === 'random' ? 'active' : ''}}" 
+          bindtap="switchMode" data-mode="random">
+      <text class="mode-icon">🎲</text>
+      <text>机选号码</text>
+    </view>
+  </view>
+
+  <!-- 手动选号区域 -->
+  <view class="manual-section" wx:if="{{mode === 'manual'}}">
+    <!-- 红球/前区选择 -->
+    <view class="ball-section">
+      <view class="section-header">
+        <text class="section-title">{{currentLottery === 'ssq' ? '红球区' : '前区'}} (选{{lotteryConfig.redCount}}个)</text>
+        <text class="section-count">已选 {{selectedRed.length}}/{{lotteryConfig.redCount}}</text>
+      </view>
+      <view class="ball-grid">
+        <view class="ball-item {{selectedRed.includes(index + 1) ? 'selected red' : ''}}" 
+              wx:for="{{lotteryConfig.redBalls}}" wx:key="*this"
+              bindtap="selectRed" data-num="{{index + 1}}">
+          {{index + 1 < 10 ? '0' + (index + 1) : index + 1}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 蓝球/后区选择 -->
+    <view class="ball-section">
+      <view class="section-header">
+        <text class="section-title">{{currentLottery === 'ssq' ? '蓝球区' : '后区'}} (选{{lotteryConfig.blueCount}}个)</text>
+        <text class="section-count">已选 {{selectedBlue.length}}/{{lotteryConfig.blueCount}}</text>
+      </view>
+      <view class="ball-grid blue-grid">
+        <view class="ball-item {{selectedBlue.includes(index + 1) ? 'selected blue' : ''}}" 
+              wx:for="{{lotteryConfig.blueBalls}}" wx:key="*this"
+              bindtap="selectBlue" data-num="{{index + 1}}">
+          {{index + 1 < 10 ? '0' + (index + 1) : index + 1}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 智能推荐 -->
+    <view class="recommend-section">
+      <view class="section-header">
+        <text class="section-title">智能推荐</text>
+      </view>
+      <view class="recommend-list">
+        <view class="recommend-item" bindtap="useRecommendation" data-type="hot">
+          <view class="recommend-label">
+            <text class="recommend-icon">🔥</text>
+            <text>热号推荐</text>
+          </view>
+          <view class="recommend-balls">
+            <text class="mini-ball red" wx:for="{{recommendations.hot}}" wx:key="*this">
+              {{item < 10 ? '0' + item : item}}
+            </text>
+          </view>
+        </view>
+        <view class="recommend-item" bindtap="useRecommendation" data-type="cold">
+          <view class="recommend-label">
+            <text class="recommend-icon">❄️</text>
+            <text>冷号推荐</text>
+          </view>
+          <view class="recommend-balls">
+            <text class="mini-ball gray" wx:for="{{recommendations.cold}}" wx:key="*this">
+              {{item < 10 ? '0' + item : item}}
+            </text>
+          </view>
+        </view>
+        <view class="recommend-item" bindtap="useRecommendation" data-type="overdue">
+          <view class="recommend-label">
+            <text class="recommend-icon">⏰</text>
+            <text>遗漏号码</text>
+          </view>
+          <view class="recommend-balls">
+            <text class="mini-ball orange" wx:for="{{recommendations.overdue}}" wx:key="*this">
+              {{item < 10 ? '0' + item : item}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-bar">
+      <view class="action-btn outline" bindtap="clearSelection">清空</view>
+      <view class="action-btn primary" bindtap="confirmManual">确认选号</view>
+    </view>
+  </view>
+
+  <!-- 机选区域 -->
+  <view class="random-section" wx:if="{{mode === 'random'}}">
+    <view class="random-card {{isShaking ? 'shaking' : ''}}">
+      <view class="random-icon">🎰</view>
+      <text class="random-title">幸运机选</text>
+      <text class="random-desc">随机生成号码，试试你的运气</text>
+    </view>
+
+    <!-- 机选注数选择 -->
+    <view class="count-section">
+      <text class="count-label">机选注数：</text>
+      <view class="count-options">
+        <view class="count-item {{randomCount === 1 ? 'active' : ''}}" 
+              bindtap="changeRandomCount" data-count="1">1注</view>
+        <view class="count-item {{randomCount === 5 ? 'active' : ''}}" 
+              bindtap="changeRandomCount" data-count="5">5注</view>
+        <view class="count-item {{randomCount === 10 ? 'active' : ''}}" 
+              bindtap="changeRandomCount" data-count="10">10注</view>
+        <view class="count-item {{randomCount === 20 ? 'active' : ''}}" 
+              bindtap="changeRandomCount" data-count="20">20注</view>
+      </view>
+    </view>
+
+    <!-- 机选按钮 -->
+    <view class="random-actions">
+      <view class="random-btn single" bindtap="randomOne">
+        <text class="btn-icon">🎯</text>
+        <text>机选一注</text>
+      </view>
+      <view class="random-btn multiple" bindtap="randomMultiple">
+        <text class="btn-icon">🎪</text>
+        <text>机选{{randomCount}}注</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已选号码列表 -->
+  <view class="result-section" wx:if="{{generatedNumbers.length > 0}}">
+    <view class="result-header">
+      <text class="result-title">已选号码 ({{generatedNumbers.length}}注)</text>
+      <text class="clear-all" bindtap="clearAll">清空全部</text>
+    </view>
+    
+    <view class="result-list">
+      <view class="result-item" wx:for="{{generatedNumbers}}" wx:key="id">
+        <view class="result-balls">
+          <view class="ball-group">
+            <view class="result-ball red" wx:for="{{item.redBalls}}" wx:for-item="num" wx:key="*this">
+              {{num < 10 ? '0' + num : num}}
+            </view>
+          </view>
+          <text class="ball-plus">+</text>
+          <view class="ball-group">
+            <view class="result-ball blue" wx:for="{{item.blueBalls}}" wx:for-item="num" wx:key="*this">
+              {{num < 10 ? '0' + num : num}}
+            </view>
+          </view>
+        </view>
+        <view class="result-info">
+          <text class="result-type">{{item.type === 'manual' ? '手选' : '机选'}}</text>
+          <text class="delete-btn" bindtap="deleteNumber" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tip">
+    <text>仅供娱乐参考，请理性购彩</text>
+  </view>
+</view>

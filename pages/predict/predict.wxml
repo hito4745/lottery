@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="header">
+    <text>候选号码</text>
+  </view>
+  <view class="candidates">
+    <block wx:for="{{candidates}}" wx:key="index">
+      <view class="candidate">
+        <text>{{item.join(', ')}}</text>
+      </view>
+    </block>
+  </view>
+  <view class="notes">
+    <text>仅作娱乐参考，不保证中奖，请以官方数据为准</text>
+  </view>
+</view>

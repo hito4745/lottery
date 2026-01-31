@@ -1,0 +1,222 @@
+<!--离线管理页面-->
+<view class="container">
+  <!-- 缓存统计 -->
+  <view class="cache-stats">
+    <view class="stats-header">
+      <text class="stats-title">缓存统计</text>
+      <button class="refresh-btn" bindtap="refreshData">
+        <icon type="waiting" size="16"></icon>
+        <text>刷新</text>
+      </button>
+    </view>
+    
+    <view class="stats-grid">
+      <view class="stats-item">
+        <text class="stats-number">{{cacheInfo.count}}</text>
+        <text class="stats-label">缓存条数</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-number">{{cacheInfo.sizeInKB}}</text>
+        <text class="stats-label">占用空间</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-number">{{onlineStatus ? '在线' : '离线'}}</text>
+        <text class="stats-label">网络状态</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选和排序 -->
+  <view class="filter-section" wx:if="{{cachedData.length > 0}}">
+    <view class="filter-row">
+      <view class="filter-item">
+        <text class="filter-label">彩票类型：</text>
+        <picker mode="selector" 
+                range="{{filterTypes}}" 
+                range-key="name"
+                value="{{selectedFilterIndex}}"
+                bindchange="onFilterChange">
+          <view class="filter-picker">
+            <text>{{filterTypes[selectedFilterIndex].name}}</text>
+            <icon type="arrow" class="arrow-icon"></icon>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="filter-item">
+        <text class="filter-label">排序：</text>
+        <picker mode="selector" 
+                range="{{sortOptions}}" 
+                range-key="name"
+                value="{{sortIndex}}"
+                bindchange="onSortChange">
+          <view class="sort-picker">
+            <text>{{sortOptions[sortIndex].name}}</text>
+            <icon type="arrow" class="arrow-icon"></icon>
+          </view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 批量操作 -->
+  <view class="batch-operations" wx:if="{{cachedData.length > 0}}">
+    <view class="batch-header">
+      <view class="select-all">
+        <checkbox-group bindchange="onSelectAll">
+          <checkbox value="all" checked="{{selectAll}}">全选</checkbox>
+        </checkbox-group>
+      </view>
+      <view class="batch-actions">
+        <button class="batch-btn" bindtap="batchDelete" disabled="{{selectedItems.length === 0}}">
+          <icon type="clear" size="14"></icon>
+          <text>删除选中</text>
+        </button>
+        <button class="batch-btn danger" bindtap="clearAllCache">
+          <icon type="delete" size="14"></icon>
+          <text>清空缓存</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 缓存列表 -->
+  <view class="cache-list" wx:if="{{displayData.length > 0}}">
+    <view class="cache-item {{selectedItems.includes(item.id) ? 'selected' : ''}}" 
+          wx:for="{{displayData}}" 
+          wx:key="id">
+      
+      <view class="item-checkbox">
+        <checkbox-group bindchange="onItemSelect" data-id="{{item.id}}">
+          <checkbox value="{{item.id}}" checked="{{selectedItems.includes(item.id)}}"></checkbox>
+        </checkbox-group>
+      </view>
+      
+      <view class="item-content" bindtap="viewDetail" data-item="{{item}}">
+        <view class="item-header">
+          <text class="lottery-name">{{item.typeName}}</text>
+          <text class="period">第{{item.period}}期</text>
+          <text class="cache-time">{{item.cachedTime}}</text>
+        </view>
+        
+        <view class="item-body">
+          <view class="numbers">
+            <view class="number red" wx:for="{{item.numbers}}" wx:key="*this">
+              {{item}}
+            </view>
+            <view class="number blue" wx:if="{{item.blueNumber}}">
+              {{item.blueNumber}}
+            </view>
+            <view class="number blue" wx:for="{{item.blueNumbers}}" wx:key="*this">
+              {{item}}
+            </view>
+          </view>
+          <view class="item-info">
+            <text class="date">开奖日期：{{item.date}}</text>
+            <text class="prize" wx:if="{{item.prize}}">奖池：{{item.prizeText}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="item-actions">
+        <button class="action-btn" bindtap="shareItem" data-item="{{item}}">
+          <icon type="share" size="12"></icon>
+        </button>
+        <button class="action-btn danger" bindtap="deleteItem" data-item="{{item}}">
+          <icon type="clear" size="12"></icon>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{cachedData.length === 0 && !loading}}">
+    <icon type="info" size="40"></icon>
+    <text class="empty-title">暂无缓存数据</text>
+    <text class="empty-desc">浏览开奖结果时会自动缓存到本地</text>
+    <view class="empty-actions">
+      <button class="action-button" bindtap="goToHistory">
+        <icon type="search" size="16"></icon>
+        <text>去查询开奖</text>
+      </button>
+      <button class="action-button" bindtap="goToIndex">
+        <icon type="home" size="16"></icon>
+        <text>返回首页</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 无匹配结果 -->
+  <view class="no-match-state" wx:elif="{{cachedData.length > 0 && displayData.length === 0}}">
+    <icon type="search" size="40"></icon>
+    <text>没有符合条件的缓存数据</text>
+    <button class="reset-btn" bindtap="resetFilter">重置筛选</button>
+  </view>
+
+  <!-- 缓存设置 -->
+  <view class="cache-settings">
+    <view class="section-title">
+      <text>缓存设置</text>
+    </view>
+    
+    <view class="settings-list">
+      <view class="setting-item">
+        <view class="setting-info">
+          <text class="setting-name">自动缓存</text>
+          <text class="setting-desc">查看开奖结果时自动保存到本地</text>
+        </view>
+        <switch checked="{{autoCache}}" bindchange="onAutoCacheChange"></switch>
+      </view>
+      
+      <view class="setting-item">
+        <view class="setting-info">
+          <text class="setting-name">缓存上限</text>
+          <text class="setting-desc">最多保存 {{maxCacheCount}} 条记录</text>
+        </view>
+        <picker mode="selector" 
+                range="{{cacheCountOptions}}" 
+                value="{{cacheCountIndex}}"
+                bindchange="onCacheCountChange">
+          <view class="count-picker">
+            <text>{{maxCacheCount}}</text>
+            <icon type="arrow" class="arrow-icon"></icon>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="setting-item">
+        <view class="setting-info">
+          <text class="setting-name">清理策略</text>
+          <text class="setting-desc">超出上限时自动删除最旧的记录</text>
+        </view>
+        <switch checked="{{autoClean}}" bindchange="onAutoCleanChange"></switch>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导入导出 -->
+  <view class="import-export" wx:if="{{cachedData.length > 0}}">
+    <view class="section-title">
+      <text>数据管理</text>
+    </view>
+    
+    <view class="export-actions">
+      <button class="export-btn" bindtap="exportData">
+        <icon type="download" size="16"></icon>
+        <text>导出数据</text>
+      </button>
+      <button class="export-btn" bindtap="importData">
+        <icon type="upload" size="16"></icon>
+        <text>导入数据</text>
+      </button>
+    </view>
+  </view>
+</view>
+
+<!-- 加载状态 -->
+<view class="loading-overlay" wx:if="{{loading}}">
+  <view class="loading-content">
+    <icon type="waiting" size="40"></icon>
+    <text>加载中...</text>
+  </view>
+</view>

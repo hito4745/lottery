@@ -1,0 +1,32 @@
+// 数字格式化工具
+var formatUtil = {
+  // 格式化为亿元（保留1位小数）
+  toYi: function(num) {
+    if (num === undefined || num === null) return '0.0';
+    var result = num / 100000000;
+    // WXS 中实现 toFixed
+    var multiplier = 10;
+    return Math.round(result * multiplier) / multiplier;
+  },
+  
+  // 补零
+  padZero: function(num) {
+    return num < 10 ? '0' + num : '' + num;
+  },
+  
+  // 计算红球和值
+  sumRedBalls: function(balls) {
+    if (!balls || !balls.length) return 0;
+    var sum = 0;
+    for (var i = 0; i < balls.length; i++) {
+      sum += balls[i];
+    }
+    return sum;
+  }
+};
+
+module.exports = {
+  toYi: formatUtil.toYi,
+  padZero: formatUtil.padZero,
+  sumRedBalls: formatUtil.sumRedBalls
+};

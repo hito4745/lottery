@@ -1,0 +1,4 @@
+<view class="history-item">
+  <text class="period">期号：{{period}}</text>
+  <text class="numbers">开奖号码：{{numbers.join(', ')}}</text>
+</view>
