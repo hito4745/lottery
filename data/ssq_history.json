@@ -1,0 +1,2702 @@
+[
+  {
+    "period": "2026013",
+    "date": "2026-01-29",
+    "redBalls": [
+      4,
+      9,
+      12,
+      13,
+      16,
+      20
+    ],
+    "blueBalls": [
+      1
+    ],
+    "sales": 380549690,
+    "poolAmount": 2961315457,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "重庆1注，广东1注，四川1注，云南1注，新疆1注，共5注。",
+    "deadlineDate": "2026年03月31日",
+    "fetchTime": "2026-01-31 20:21:54"
+  },
+  {
+    "period": "2026012",
+    "date": "2026-01-27",
+    "redBalls": [
+      3,
+      5,
+      7,
+      16,
+      20,
+      24
+    ],
+    "blueBalls": [
+      8
+    ],
+    "sales": 358422924,
+    "poolAmount": 2925358915,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北1注，安徽1注，山东2注，云南4注，共8注。",
+    "deadlineDate": "2026年03月30日",
+    "fetchTime": "2026-01-31 20:21:55"
+  },
+  {
+    "period": "2026011",
+    "date": "2026-01-25",
+    "redBalls": [
+      2,
+      3,
+      4,
+      20,
+      31,
+      32
+    ],
+    "blueBalls": [
+      4
+    ],
+    "sales": 394441490,
+    "poolAmount": 2925771107,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "江苏1注，广东1注，广西1注，共3注。",
+    "deadlineDate": "2026年03月27日",
+    "fetchTime": "2026-01-31 20:21:56"
+  },
+  {
+    "period": "2026010",
+    "date": "2026-01-22",
+    "redBalls": [
+      4,
+      9,
+      10,
+      15,
+      19,
+      26
+    ],
+    "blueBalls": [
+      12
+    ],
+    "sales": 358486254,
+    "poolAmount": 2865932466,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "山西2注，辽宁4注，黑龙江1注，浙江2注，福建1注，山东1注，广东1注，云南2注，甘肃2注，宁夏1注，新疆2注，共19注。",
+    "deadlineDate": "2026年03月24日",
+    "fetchTime": "2026-01-31 20:21:57"
+  },
+  {
+    "period": "2026009",
+    "date": "2026-01-20",
+    "redBalls": [
+      3,
+      6,
+      13,
+      19,
+      23,
+      25
+    ],
+    "blueBalls": [
+      10
+    ],
+    "sales": 347159860,
+    "poolAmount": 2924245047,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北1注，山西1注，内蒙古2注，山东1注，广西1注，四川1注，贵州1注，宁夏1注，共9注。",
+    "deadlineDate": "2026年03月23日",
+    "fetchTime": "2026-01-31 20:21:58"
+  },
+  {
+    "period": "2026008",
+    "date": "2026-01-18",
+    "redBalls": [
+      6,
+      9,
+      16,
+      27,
+      31,
+      33
+    ],
+    "blueBalls": [
+      10
+    ],
+    "sales": 388652642,
+    "poolAmount": 2921931052,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北2注，重庆1注，湖北1注，湖南1注，宁夏1注，共6注。",
+    "deadlineDate": "2026年03月20日",
+    "fetchTime": "2026-01-31 20:21:59"
+  },
+  {
+    "period": "2026007",
+    "date": "2026-01-15",
+    "redBalls": [
+      9,
+      13,
+      19,
+      27,
+      29,
+      30
+    ],
+    "blueBalls": [
+      1
+    ],
+    "sales": 360236814,
+    "poolAmount": 2890464389,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "辽宁1注，黑龙江1注，浙江1注，安徽1注，河南1注，湖南1注，陕西1注，共7注。",
+    "deadlineDate": "2026年03月17日",
+    "fetchTime": "2026-01-31 20:22:00"
+  },
+  {
+    "period": "2026006",
+    "date": "2026-01-13",
+    "redBalls": [
+      2,
+      6,
+      22,
+      23,
+      24,
+      28
+    ],
+    "blueBalls": [
+      15
+    ],
+    "sales": 352228044,
+    "poolAmount": 2880241083,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "山东2注，共2注。",
+    "deadlineDate": "2026年03月16日",
+    "fetchTime": "2026-01-31 20:22:01"
+  },
+  {
+    "period": "2026005",
+    "date": "2026-01-11",
+    "redBalls": [
+      1,
+      20,
+      22,
+      27,
+      30,
+      33
+    ],
+    "blueBalls": [
+      10
+    ],
+    "sales": 387903486,
+    "poolAmount": 2821524165,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "浙江1注，重庆1注，广东1注，云南1注，共4注。",
+    "deadlineDate": "2026年03月13日",
+    "fetchTime": "2026-01-31 20:22:02"
+  },
+  {
+    "period": "2026004",
+    "date": "2026-01-08",
+    "redBalls": [
+      3,
+      7,
+      8,
+      9,
+      18,
+      32
+    ],
+    "blueBalls": [
+      10
+    ],
+    "sales": 361167416,
+    "poolAmount": 2782271788,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "浙江2注，湖南1注，新疆1注，共4注。",
+    "deadlineDate": "2026年03月10日",
+    "fetchTime": "2026-01-31 20:22:03"
+  },
+  {
+    "period": "2026003",
+    "date": "2026-01-06",
+    "redBalls": [
+      5,
+      6,
+      9,
+      21,
+      28,
+      30
+    ],
+    "blueBalls": [
+      16
+    ],
+    "sales": 352267432,
+    "poolAmount": 2761523177,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "重庆1注，四川1注，甘肃1注，共3注。",
+    "deadlineDate": "2026年03月09日",
+    "fetchTime": "2026-01-31 20:22:04"
+  },
+  {
+    "period": "2026002",
+    "date": "2026-01-04",
+    "redBalls": [
+      1,
+      5,
+      7,
+      18,
+      30,
+      32
+    ],
+    "blueBalls": [
+      2
+    ],
+    "sales": 377330734,
+    "poolAmount": 2717326577,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "上海2注，江苏1注，浙江1注，福建1注，山东1注，河南1注，湖北2注，广东2注，甘肃1注，共12注。",
+    "deadlineDate": "2026年03月06日",
+    "fetchTime": "2026-01-31 20:22:05"
+  },
+  {
+    "period": "2026001",
+    "date": "2026-01-01",
+    "redBalls": [
+      2,
+      6,
+      11,
+      12,
+      13,
+      33
+    ],
+    "blueBalls": [
+      15
+    ],
+    "sales": 348080190,
+    "poolAmount": 2718022399,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北1注，上海2注，江苏1注，共4注。",
+    "deadlineDate": "2026年03月03日",
+    "fetchTime": "2026-01-31 20:22:07"
+  },
+  {
+    "period": "2025150",
+    "date": "2025-12-28",
+    "redBalls": [
+      6,
+      13,
+      17,
+      19,
+      24,
+      31
+    ],
+    "blueBalls": [
+      8
+    ],
+    "sales": 388447078,
+    "poolAmount": 2673213583,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "浙江2注，安徽1注，福建1注，广西1注，云南2注，共7注。",
+    "deadlineDate": "2026年02月26日",
+    "fetchTime": "2026-01-31 20:22:08"
+  },
+  {
+    "period": "2025149",
+    "date": "2025-12-25",
+    "redBalls": [
+      1,
+      2,
+      4,
+      6,
+      22,
+      30
+    ],
+    "blueBalls": [
+      10
+    ],
+    "sales": 355328424,
+    "poolAmount": 2655142533,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，河北6注，辽宁1注，浙江1注，安徽1注，山东2注，云南1注，共13注。",
+    "deadlineDate": "2026年02月24日",
+    "fetchTime": "2026-01-31 20:22:09"
+  },
+  {
+    "period": "2025148",
+    "date": "2025-12-23",
+    "redBalls": [
+      3,
+      4,
+      9,
+      10,
+      15,
+      22
+    ],
+    "blueBalls": [
+      16
+    ],
+    "sales": 353582370,
+    "poolAmount": 2669426999,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，河北2注，山西1注，辽宁1注，上海2注，江苏1注，共8注。",
+    "deadlineDate": "2026年02月24日",
+    "fetchTime": "2026-01-31 20:22:10"
+  },
+  {
+    "period": "2025147",
+    "date": "2025-12-21",
+    "redBalls": [
+      1,
+      3,
+      5,
+      8,
+      22,
+      33
+    ],
+    "blueBalls": [
+      8
+    ],
+    "sales": 392695744,
+    "poolAmount": 2654856315,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "山西1注，内蒙古2注，江苏1注，福建3注，江西10注，山东1注，广东1注，四川1注，贵州1注，共21注。",
+    "deadlineDate": "2026年02月24日",
+    "fetchTime": "2026-01-31 20:22:11"
+  },
+  {
+    "period": "2025146",
+    "date": "2025-12-18",
+    "redBalls": [
+      5,
+      7,
+      12,
+      24,
+      26,
+      28
+    ],
+    "blueBalls": [
+      2
+    ],
+    "sales": 365633358,
+    "poolAmount": 2718302859,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "辽宁1注，吉林1注，浙江2注，安徽1注，江西1注，山东1注，广东1注，陕西1注，共9注。",
+    "deadlineDate": "2026年02月24日",
+    "fetchTime": "2026-01-31 20:22:12"
+  },
+  {
+    "period": "2025145",
+    "date": "2025-12-16",
+    "redBalls": [
+      11,
+      12,
+      15,
+      18,
+      25,
+      32
+    ],
+    "blueBalls": [
+      14
+    ],
+    "sales": 356306424,
+    "poolAmount": 2711897665,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "浙江3注，福建10注，甘肃1注，宁夏1注，共15注。",
+    "deadlineDate": "2026年02月14日",
+    "fetchTime": "2026-01-31 20:22:13"
+  },
+  {
+    "period": "2025144",
+    "date": "2025-12-14",
+    "redBalls": [
+      1,
+      8,
+      15,
+      20,
+      26,
+      33
+    ],
+    "blueBalls": [
+      13
+    ],
+    "sales": 379272340,
+    "poolAmount": 2736534730,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "浙江5注，安徽1注，湖南1注，广东2注，云南1注，陕西1注，新疆1注，深圳6注，共18注。",
+    "deadlineDate": "2026年02月12日",
+    "fetchTime": "2026-01-31 20:22:14"
+  },
+  {
+    "period": "2025143",
+    "date": "2025-12-11",
+    "redBalls": [
+      2,
+      9,
+      12,
+      13,
+      15,
+      24
+    ],
+    "blueBalls": [
+      3
+    ],
+    "sales": 357498010,
+    "poolAmount": 2766563293,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "辽宁2注，福建1注，广东1注，西藏3注，共7注。",
+    "deadlineDate": "2026年02月09日",
+    "fetchTime": "2026-01-31 20:22:15"
+  },
+  {
+    "period": "2025142",
+    "date": "2025-12-09",
+    "redBalls": [
+      2,
+      13,
+      15,
+      23,
+      27,
+      31
+    ],
+    "blueBalls": [
+      16
+    ],
+    "sales": 353205678,
+    "poolAmount": 2743073255,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "广东1注，海南1注，贵州1注，共3注。",
+    "deadlineDate": "2026年02月09日",
+    "fetchTime": "2026-01-31 20:22:16"
+  },
+  {
+    "period": "2025141",
+    "date": "2025-12-07",
+    "redBalls": [
+      2,
+      4,
+      5,
+      10,
+      12,
+      13
+    ],
+    "blueBalls": [
+      6
+    ],
+    "sales": 390055596,
+    "poolAmount": 2697873796,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，山西2注，江苏1注，安徽1注，江西1注，广东3注，深圳1注，共10注。",
+    "deadlineDate": "2026年02月05日",
+    "fetchTime": "2026-01-31 20:22:17"
+  },
+  {
+    "period": "2025140",
+    "date": "2025-12-04",
+    "redBalls": [
+      1,
+      3,
+      4,
+      12,
+      18,
+      24
+    ],
+    "blueBalls": [
+      5
+    ],
+    "sales": 362437084,
+    "poolAmount": 2690606470,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "湖北3注，四川1注，共4注。",
+    "deadlineDate": "2026年02月02日",
+    "fetchTime": "2026-01-31 20:22:18"
+  },
+  {
+    "period": "2025139",
+    "date": "2025-12-02",
+    "redBalls": [
+      2,
+      5,
+      17,
+      22,
+      30,
+      33
+    ],
+    "blueBalls": [
+      6
+    ],
+    "sales": 358264332,
+    "poolAmount": 2655816573,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "安徽1注，山东1注，广东1注，共3注。",
+    "deadlineDate": "2026年02月02日",
+    "fetchTime": "2026-01-31 20:22:19"
+  },
+  {
+    "period": "2025138",
+    "date": "2025-11-30",
+    "redBalls": [
+      10,
+      13,
+      14,
+      23,
+      24,
+      27
+    ],
+    "blueBalls": [
+      15
+    ],
+    "sales": 396317254,
+    "poolAmount": 2620027948,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "吉林1注，山东1注，共2注。",
+    "deadlineDate": "2026年01月29日",
+    "fetchTime": "2026-01-31 20:22:20"
+  },
+  {
+    "period": "2025137",
+    "date": "2025-11-27",
+    "redBalls": [
+      2,
+      8,
+      11,
+      23,
+      27,
+      29
+    ],
+    "blueBalls": [
+      5
+    ],
+    "sales": 364942202,
+    "poolAmount": 2563690940,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "浙江5注，福建3注，河南1注，湖北2注，青海1注，共12注。",
+    "deadlineDate": "2026年01月26日",
+    "fetchTime": "2026-01-31 20:22:21"
+  },
+  {
+    "period": "2025136",
+    "date": "2025-11-25",
+    "redBalls": [
+      8,
+      10,
+      14,
+      23,
+      28,
+      32
+    ],
+    "blueBalls": [
+      12
+    ],
+    "sales": 361034006,
+    "poolAmount": 2583189299,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北20注，黑龙江1注，浙江1注，重庆18注，湖南1注，广东1注，广西1注，共43注。",
+    "deadlineDate": "2026年01月26日",
+    "fetchTime": "2026-01-31 20:22:22"
+  },
+  {
+    "period": "2025135",
+    "date": "2025-11-23",
+    "redBalls": [
+      1,
+      2,
+      5,
+      9,
+      25,
+      32
+    ],
+    "blueBalls": [
+      10
+    ],
+    "sales": 400247838,
+    "poolAmount": 2742951835,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北1注，重庆2注，河南2注，青海1注，新疆1注，共7注。",
+    "deadlineDate": "2026年01月22日",
+    "fetchTime": "2026-01-31 20:22:24"
+  },
+  {
+    "period": "2025134",
+    "date": "2025-11-20",
+    "redBalls": [
+      3,
+      5,
+      9,
+      13,
+      26,
+      29
+    ],
+    "blueBalls": [
+      12
+    ],
+    "sales": 374640566,
+    "poolAmount": 2723830474,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，河北1注，江苏2注，山东1注，湖北1注，海南1注，贵州2注，陕西1注，甘肃1注，新疆1注，共12注。",
+    "deadlineDate": "2026年01月19日",
+    "fetchTime": "2026-01-31 20:22:25"
+  },
+  {
+    "period": "2025133",
+    "date": "2025-11-18",
+    "redBalls": [
+      5,
+      14,
+      17,
+      19,
+      20,
+      33
+    ],
+    "blueBalls": [
+      7
+    ],
+    "sales": 363914948,
+    "poolAmount": 2738063876,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，河北2注，江苏1注，福建1注，河南1注，湖南3注，四川2注，贵州5注，云南2注，甘肃2注，新疆1注，共21注。",
+    "deadlineDate": "2026年01月19日",
+    "fetchTime": "2026-01-31 20:22:26"
+  },
+  {
+    "period": "2025132",
+    "date": "2025-11-16",
+    "redBalls": [
+      4,
+      8,
+      10,
+      21,
+      23,
+      32
+    ],
+    "blueBalls": [
+      11
+    ],
+    "sales": 409235610,
+    "poolAmount": 2810082951,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "上海1注，江苏1注，浙江1注，山东1注，河南1注，四川3注，共8注。",
+    "deadlineDate": "2026年01月15日",
+    "fetchTime": "2026-01-31 20:22:27"
+  },
+  {
+    "period": "2025131",
+    "date": "2025-11-13",
+    "redBalls": [
+      3,
+      13,
+      14,
+      18,
+      24,
+      31
+    ],
+    "blueBalls": [
+      3
+    ],
+    "sales": 385122072,
+    "poolAmount": 2798991596,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "山西2注，内蒙古1注，山东1注，广东1注，贵州1注，陕西1注，宁夏1注，共8注。",
+    "deadlineDate": "2026年01月12日",
+    "fetchTime": "2026-01-31 20:22:28"
+  },
+  {
+    "period": "2025130",
+    "date": "2025-11-11",
+    "redBalls": [
+      1,
+      5,
+      8,
+      14,
+      19,
+      23
+    ],
+    "blueBalls": [
+      6
+    ],
+    "sales": 377466594,
+    "poolAmount": 2776600809,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "内蒙古1注，辽宁1注，上海3注，江苏2注，浙江1注，安徽1注，山东1注，重庆1注，云南1注，宁夏1注，新疆1注，共14注。",
+    "deadlineDate": "2026年01月12日",
+    "fetchTime": "2026-01-31 20:22:29"
+  },
+  {
+    "period": "2025129",
+    "date": "2025-11-09",
+    "redBalls": [
+      3,
+      4,
+      7,
+      13,
+      20,
+      30
+    ],
+    "blueBalls": [
+      3
+    ],
+    "sales": 403899176,
+    "poolAmount": 2822006563,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "天津1注，河北6注，山西1注，江苏2注，山东1注，湖北1注，广东2注，青海1注，深圳1注，共16注。",
+    "deadlineDate": "2026年01月08日",
+    "fetchTime": "2026-01-31 20:22:30"
+  },
+  {
+    "period": "2025128",
+    "date": "2025-11-06",
+    "redBalls": [
+      2,
+      10,
+      18,
+      19,
+      24,
+      27
+    ],
+    "blueBalls": [
+      1
+    ],
+    "sales": 371066844,
+    "poolAmount": 2840807340,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "山西1注，内蒙古2注，浙江1注，安徽1注，福建1注，云南1注，共7注。",
+    "deadlineDate": "2026年01月05日",
+    "fetchTime": "2026-01-31 20:22:31"
+  },
+  {
+    "period": "2025127",
+    "date": "2025-11-04",
+    "redBalls": [
+      3,
+      9,
+      15,
+      17,
+      19,
+      28
+    ],
+    "blueBalls": [
+      3
+    ],
+    "sales": 360915142,
+    "poolAmount": 2849527123,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "山西1注，广东2注，贵州3注，陕西1注，新疆1注，共8注。",
+    "deadlineDate": "2026年01月03日",
+    "fetchTime": "2026-01-31 20:22:32"
+  },
+  {
+    "period": "2025126",
+    "date": "2025-11-02",
+    "redBalls": [
+      2,
+      12,
+      13,
+      16,
+      19,
+      25
+    ],
+    "blueBalls": [
+      10
+    ],
+    "sales": 399441700,
+    "poolAmount": 2846957929,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "浙江1注，山东2注，河南1注，广东1注，四川1注，深圳1注，共7注。",
+    "deadlineDate": "2026年01月01日",
+    "fetchTime": "2026-01-31 20:22:33"
+  },
+  {
+    "period": "2025125",
+    "date": "2025-10-30",
+    "redBalls": [
+      3,
+      9,
+      12,
+      13,
+      26,
+      32
+    ],
+    "blueBalls": [
+      9
+    ],
+    "sales": 358732158,
+    "poolAmount": 2821493961,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，辽宁2注，黑龙江1注，上海1注，山东1注，湖北1注，广西1注，四川5注，云南2注，陕西1注，深圳1注，共17注。",
+    "deadlineDate": "2025年12月29日",
+    "fetchTime": "2026-01-31 20:22:34"
+  },
+  {
+    "period": "2025124",
+    "date": "2025-10-28",
+    "redBalls": [
+      1,
+      2,
+      18,
+      19,
+      21,
+      33
+    ],
+    "blueBalls": [
+      13
+    ],
+    "sales": 354991248,
+    "poolAmount": 2871762236,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，上海1注，浙江2注，福建1注，山东2注，湖北1注，广东5注，西藏1注，共14注。",
+    "deadlineDate": "2025年12月29日",
+    "fetchTime": "2026-01-31 20:22:36"
+  },
+  {
+    "period": "2025123",
+    "date": "2025-10-26",
+    "redBalls": [
+      7,
+      9,
+      23,
+      24,
+      25,
+      26
+    ],
+    "blueBalls": [
+      10
+    ],
+    "sales": 386747886,
+    "poolAmount": 2875974569,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，河北1注，江苏2注，山东1注，广西2注，四川2注，陕西1注，新疆1注，共11注。",
+    "deadlineDate": "2025年12月25日",
+    "fetchTime": "2026-01-31 20:22:37"
+  },
+  {
+    "period": "2025122",
+    "date": "2025-10-23",
+    "redBalls": [
+      16,
+      18,
+      19,
+      20,
+      25,
+      31
+    ],
+    "blueBalls": [
+      13
+    ],
+    "sales": 363694232,
+    "poolAmount": 2875067397,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "吉林1注，浙江1注，重庆1注，广东2注，甘肃1注，共6注。",
+    "deadlineDate": "2025年12月22日",
+    "fetchTime": "2026-01-31 20:22:38"
+  },
+  {
+    "period": "2025121",
+    "date": "2025-10-21",
+    "redBalls": [
+      6,
+      8,
+      10,
+      25,
+      29,
+      30
+    ],
+    "blueBalls": [
+      8
+    ],
+    "sales": 354466956,
+    "poolAmount": 2847262236,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北2注，上海1注，安徽2注，湖南1注，四川1注，贵州1注，云南1注，甘肃2注，青海1注，深圳1注，共13注。",
+    "deadlineDate": "2025年12月22日",
+    "fetchTime": "2026-01-31 20:22:39"
+  },
+  {
+    "period": "2025120",
+    "date": "2025-10-19",
+    "redBalls": [
+      1,
+      2,
+      4,
+      7,
+      13,
+      32
+    ],
+    "blueBalls": [
+      7
+    ],
+    "sales": 385873150,
+    "poolAmount": 2880926922,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "云南1注，共1注。",
+    "deadlineDate": "2025年12月18日",
+    "fetchTime": "2026-01-31 20:22:40"
+  },
+  {
+    "period": "2025119",
+    "date": "2025-10-16",
+    "redBalls": [
+      6,
+      9,
+      23,
+      26,
+      28,
+      32
+    ],
+    "blueBalls": [
+      11
+    ],
+    "sales": 364080712,
+    "poolAmount": 2819294293,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "上海1注，福建2注，河南2注，湖南1注，广东2注，云南2注，西藏1注，共11注。",
+    "deadlineDate": "2025年12月15日",
+    "fetchTime": "2026-01-31 20:22:41"
+  },
+  {
+    "period": "2025118",
+    "date": "2025-10-14",
+    "redBalls": [
+      1,
+      10,
+      11,
+      16,
+      24,
+      26
+    ],
+    "blueBalls": [
+      3
+    ],
+    "sales": 357347556,
+    "poolAmount": 2840423562,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北1注，黑龙江1注，浙江1注，河南1注，湖南1注，四川1注，共6注。",
+    "deadlineDate": "2025年12月15日",
+    "fetchTime": "2026-01-31 20:22:42"
+  },
+  {
+    "period": "2025117",
+    "date": "2025-10-12",
+    "redBalls": [
+      6,
+      8,
+      17,
+      20,
+      25,
+      33
+    ],
+    "blueBalls": [
+      10
+    ],
+    "sales": 389301568,
+    "poolAmount": 2819850462,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "内蒙古2注，江苏3注，山东2注，重庆1注，贵州1注，共9注。",
+    "deadlineDate": "2025年12月11日",
+    "fetchTime": "2026-01-31 20:22:43"
+  },
+  {
+    "period": "2025116",
+    "date": "2025-10-09",
+    "redBalls": [
+      2,
+      4,
+      8,
+      24,
+      28,
+      31
+    ],
+    "blueBalls": [
+      9
+    ],
+    "sales": 363037044,
+    "poolAmount": 2802882002,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "上海1注，浙江1注，新疆1注，共3注。",
+    "deadlineDate": "2025年12月08日",
+    "fetchTime": "2026-01-31 20:22:44"
+  },
+  {
+    "period": "2025115",
+    "date": "2025-10-07",
+    "redBalls": [
+      2,
+      3,
+      8,
+      19,
+      24,
+      30
+    ],
+    "blueBalls": [
+      2
+    ],
+    "sales": 330722178,
+    "poolAmount": 2797883669,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，河北1注，重庆3注，河南5注，广东2注，广西20注，贵州1注，西藏1注，深圳5注，共39注。",
+    "deadlineDate": "2025年12月08日",
+    "fetchTime": "2026-01-31 20:22:45"
+  },
+  {
+    "period": "2025114",
+    "date": "2025-10-05",
+    "redBalls": [
+      1,
+      20,
+      21,
+      25,
+      26,
+      27
+    ],
+    "blueBalls": [
+      10
+    ],
+    "sales": 306235982,
+    "poolAmount": 2942942799,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北1注，重庆1注，湖南1注，广东1注，四川2注，甘肃1注，共7注。",
+    "deadlineDate": "2025年12月04日",
+    "fetchTime": "2026-01-31 20:22:46"
+  },
+  {
+    "period": "2025113",
+    "date": "2025-09-30",
+    "redBalls": [
+      8,
+      10,
+      13,
+      15,
+      24,
+      31
+    ],
+    "blueBalls": [
+      16
+    ],
+    "sales": 376311750,
+    "poolAmount": 2931095408,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "江苏1注，广东1注，云南1注，新疆1注，共4注。",
+    "deadlineDate": "2025年12月01日",
+    "fetchTime": "2026-01-31 20:22:47"
+  },
+  {
+    "period": "2025112",
+    "date": "2025-09-28",
+    "redBalls": [
+      3,
+      9,
+      11,
+      13,
+      20,
+      32
+    ],
+    "blueBalls": [
+      2
+    ],
+    "sales": 398243350,
+    "poolAmount": 2882384020,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，上海3注，共4注。",
+    "deadlineDate": "2025年11月27日",
+    "fetchTime": "2026-01-31 20:22:49"
+  },
+  {
+    "period": "2025111",
+    "date": "2025-09-25",
+    "redBalls": [
+      9,
+      14,
+      18,
+      28,
+      31,
+      33
+    ],
+    "blueBalls": [
+      12
+    ],
+    "sales": 366420958,
+    "poolAmount": 2846924292,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "上海1注，浙江1注，湖南1注，宁夏1注，共4注。",
+    "deadlineDate": "2025年11月24日",
+    "fetchTime": "2026-01-31 20:22:50"
+  },
+  {
+    "period": "2025110",
+    "date": "2025-09-23",
+    "redBalls": [
+      1,
+      5,
+      11,
+      14,
+      16,
+      19
+    ],
+    "blueBalls": [
+      8
+    ],
+    "sales": 364932922,
+    "poolAmount": 2817720121,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北1注，江苏1注，浙江2注，福建2注，共6注。",
+    "deadlineDate": "2025年11月24日",
+    "fetchTime": "2026-01-31 20:22:51"
+  },
+  {
+    "period": "2025109",
+    "date": "2025-09-21",
+    "redBalls": [
+      5,
+      6,
+      9,
+      17,
+      18,
+      31
+    ],
+    "blueBalls": [
+      3
+    ],
+    "sales": 398851460,
+    "poolAmount": 2798817511,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "江苏1注，河南1注，湖南4注，广西5注，西藏1注，共12注。",
+    "deadlineDate": "2025年11月20日",
+    "fetchTime": "2026-01-31 20:22:52"
+  },
+  {
+    "period": "2025108",
+    "date": "2025-09-18",
+    "redBalls": [
+      1,
+      9,
+      14,
+      17,
+      22,
+      33
+    ],
+    "blueBalls": [
+      7
+    ],
+    "sales": 359262232,
+    "poolAmount": 2819783316,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，广东2注，四川1注，云南1注，共5注。",
+    "deadlineDate": "2025年11月17日",
+    "fetchTime": "2026-01-31 20:22:53"
+  },
+  {
+    "period": "2025107",
+    "date": "2025-09-16",
+    "redBalls": [
+      2,
+      3,
+      10,
+      15,
+      25,
+      33
+    ],
+    "blueBalls": [
+      13
+    ],
+    "sales": 352042890,
+    "poolAmount": 2799363828,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "天津1注，山东1注，湖南1注，共3注。",
+    "deadlineDate": "2025年11月17日",
+    "fetchTime": "2026-01-31 20:22:54"
+  },
+  {
+    "period": "2025106",
+    "date": "2025-09-14",
+    "redBalls": [
+      4,
+      5,
+      17,
+      22,
+      26,
+      30
+    ],
+    "blueBalls": [
+      4
+    ],
+    "sales": 383828310,
+    "poolAmount": 2754326369,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "黑龙江1注，上海2注，福建3注，山东1注，湖南1注，共8注。",
+    "deadlineDate": "2025年11月13日",
+    "fetchTime": "2026-01-31 20:22:55"
+  },
+  {
+    "period": "2025105",
+    "date": "2025-09-11",
+    "redBalls": [
+      4,
+      7,
+      18,
+      24,
+      26,
+      28
+    ],
+    "blueBalls": [
+      8
+    ],
+    "sales": 357186846,
+    "poolAmount": 2733576679,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，福建1注，山东1注，湖北1注，新疆1注，共5注。",
+    "deadlineDate": "2025年11月10日",
+    "fetchTime": "2026-01-31 20:22:56"
+  },
+  {
+    "period": "2025104",
+    "date": "2025-09-09",
+    "redBalls": [
+      2,
+      5,
+      15,
+      16,
+      24,
+      32
+    ],
+    "blueBalls": [
+      16
+    ],
+    "sales": 348590986,
+    "poolAmount": 2720046642,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "云南2注，共2注。",
+    "deadlineDate": "2025年11月10日",
+    "fetchTime": "2026-01-31 20:22:57"
+  },
+  {
+    "period": "2025103",
+    "date": "2025-09-07",
+    "redBalls": [
+      13,
+      16,
+      21,
+      25,
+      28,
+      31
+    ],
+    "blueBalls": [
+      16
+    ],
+    "sales": 385480320,
+    "poolAmount": 2655260007,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北1注，江西1注，四川1注，共3注。",
+    "deadlineDate": "2025年11月06日",
+    "fetchTime": "2026-01-31 20:22:58"
+  },
+  {
+    "period": "2025102",
+    "date": "2025-09-04",
+    "redBalls": [
+      4,
+      9,
+      16,
+      17,
+      18,
+      31
+    ],
+    "blueBalls": [
+      7
+    ],
+    "sales": 351383918,
+    "poolAmount": 2587063782,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北1注，山西1注，内蒙古1注，江苏1注，浙江6注，安徽1注，陕西1注，共12注。",
+    "deadlineDate": "2025年11月03日",
+    "fetchTime": "2026-01-31 20:22:59"
+  },
+  {
+    "period": "2025101",
+    "date": "2025-09-02",
+    "redBalls": [
+      5,
+      8,
+      9,
+      10,
+      16,
+      21
+    ],
+    "blueBalls": [
+      5
+    ],
+    "sales": 350895240,
+    "poolAmount": 2615069983,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北1注，内蒙古1注，浙江1注，广东2注，共5注。",
+    "deadlineDate": "2025年11月03日",
+    "fetchTime": "2026-01-31 20:23:00"
+  },
+  {
+    "period": "2025100",
+    "date": "2025-08-31",
+    "redBalls": [
+      12,
+      16,
+      17,
+      25,
+      30,
+      31
+    ],
+    "blueBalls": [
+      16
+    ],
+    "sales": 383791808,
+    "poolAmount": 2597220563,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，黑龙江1注，江苏1注，山东2注，广东6注，共11注。",
+    "deadlineDate": "2025年10月30日",
+    "fetchTime": "2026-01-31 20:23:01"
+  },
+  {
+    "period": "2025099",
+    "date": "2025-08-28",
+    "redBalls": [
+      9,
+      11,
+      15,
+      17,
+      22,
+      26
+    ],
+    "blueBalls": [
+      14
+    ],
+    "sales": 353036232,
+    "poolAmount": 2588706689,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "江苏1注，河南1注，共2注。",
+    "deadlineDate": "2025年10月27日",
+    "fetchTime": "2026-01-31 20:23:03"
+  },
+  {
+    "period": "2025098",
+    "date": "2025-08-26",
+    "redBalls": [
+      5,
+      8,
+      13,
+      17,
+      18,
+      29
+    ],
+    "blueBalls": [
+      2
+    ],
+    "sales": 348777356,
+    "poolAmount": 2518876889,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北1注，山西1注，内蒙古1注，上海1注，浙江1注，安徽1注，福建1注，山东2注，重庆1注，湖北3注，湖南1注，广东5注，广西1注，宁夏2注，共22注。",
+    "deadlineDate": "2025年10月27日",
+    "fetchTime": "2026-01-31 20:23:04"
+  },
+  {
+    "period": "2025097",
+    "date": "2025-08-24",
+    "redBalls": [
+      3,
+      5,
+      16,
+      23,
+      26,
+      31
+    ],
+    "blueBalls": [
+      14
+    ],
+    "sales": 380958632,
+    "poolAmount": 2597968523,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "宁夏1注，深圳1注，共2注。",
+    "deadlineDate": "2025年10月23日",
+    "fetchTime": "2026-01-31 20:23:05"
+  },
+  {
+    "period": "2025096",
+    "date": "2025-08-21",
+    "redBalls": [
+      7,
+      9,
+      11,
+      12,
+      16,
+      29
+    ],
+    "blueBalls": [
+      15
+    ],
+    "sales": 350353036,
+    "poolAmount": 2531810580,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "广东1注，共1注。",
+    "deadlineDate": "2025年10月20日",
+    "fetchTime": "2026-01-31 20:23:06"
+  },
+  {
+    "period": "2025095",
+    "date": "2025-08-19",
+    "redBalls": [
+      15,
+      16,
+      22,
+      23,
+      26,
+      32
+    ],
+    "blueBalls": [
+      4
+    ],
+    "sales": 347483168,
+    "poolAmount": 2468316703,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京2注，黑龙江1注，山东2注，湖北1注，云南1注，新疆1注，共8注。",
+    "deadlineDate": "2025年10月20日",
+    "fetchTime": "2026-01-31 20:23:07"
+  },
+  {
+    "period": "2025094",
+    "date": "2025-08-17",
+    "redBalls": [
+      11,
+      13,
+      17,
+      19,
+      23,
+      29
+    ],
+    "blueBalls": [
+      16
+    ],
+    "sales": 378464962,
+    "poolAmount": 2456203693,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，上海1注，安徽2注，山东1注，重庆1注，广西1注，陕西1注，共8注。",
+    "deadlineDate": "2025年10月16日",
+    "fetchTime": "2026-01-31 20:23:08"
+  },
+  {
+    "period": "2025093",
+    "date": "2025-08-14",
+    "redBalls": [
+      9,
+      11,
+      12,
+      24,
+      25,
+      26
+    ],
+    "blueBalls": [
+      10
+    ],
+    "sales": 356349402,
+    "poolAmount": 2435085847,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，江苏3注，浙江1注，安徽1注，山东1注，河南2注，广东2注，深圳1注，共12注。",
+    "deadlineDate": "2025年10月13日",
+    "fetchTime": "2026-01-31 20:23:09"
+  },
+  {
+    "period": "2025092",
+    "date": "2025-08-12",
+    "redBalls": [
+      2,
+      11,
+      14,
+      17,
+      23,
+      24
+    ],
+    "blueBalls": [
+      12
+    ],
+    "sales": 350909082,
+    "poolAmount": 2456759248,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "辽宁1注，上海2注，安徽1注，广东1注，广西1注，陕西1注，共7注。",
+    "deadlineDate": "2025年10月11日",
+    "fetchTime": "2026-01-31 20:23:10"
+  },
+  {
+    "period": "2025091",
+    "date": "2025-08-10",
+    "redBalls": [
+      3,
+      4,
+      17,
+      19,
+      25,
+      27
+    ],
+    "blueBalls": [
+      14
+    ],
+    "sales": 381527438,
+    "poolAmount": 2443475122,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "吉林1注，上海2注，浙江1注，重庆1注，湖南3注，共8注。",
+    "deadlineDate": "2025年10月09日",
+    "fetchTime": "2026-01-31 20:23:11"
+  },
+  {
+    "period": "2025090",
+    "date": "2025-08-07",
+    "redBalls": [
+      6,
+      11,
+      12,
+      21,
+      27,
+      28
+    ],
+    "blueBalls": [
+      15
+    ],
+    "sales": 358843770,
+    "poolAmount": 2427919422,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "黑龙江1注，上海1注，河南2注，湖北40注，湖南3注，广东1注，云南2注，新疆1注，共51注。",
+    "deadlineDate": "2025年10月09日",
+    "fetchTime": "2026-01-31 20:23:12"
+  },
+  {
+    "period": "2025089",
+    "date": "2025-08-05",
+    "redBalls": [
+      4,
+      6,
+      8,
+      18,
+      31,
+      33
+    ],
+    "blueBalls": [
+      5
+    ],
+    "sales": 346126366,
+    "poolAmount": 2625969286,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "浙江1注，福建2注，云南1注，新疆1注，共5注。",
+    "deadlineDate": "2025年10月09日",
+    "fetchTime": "2026-01-31 20:23:13"
+  },
+  {
+    "period": "2025088",
+    "date": "2025-08-03",
+    "redBalls": [
+      1,
+      3,
+      13,
+      18,
+      21,
+      25
+    ],
+    "blueBalls": [
+      6
+    ],
+    "sales": 378870024,
+    "poolAmount": 2602087534,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "上海1注，浙江1注，安徽1注，甘肃1注，共4注。",
+    "deadlineDate": "2025年10月09日",
+    "fetchTime": "2026-01-31 20:23:14"
+  },
+  {
+    "period": "2025087",
+    "date": "2025-07-31",
+    "redBalls": [
+      2,
+      6,
+      14,
+      15,
+      24,
+      26
+    ],
+    "blueBalls": [
+      8
+    ],
+    "sales": 350994188,
+    "poolAmount": 2559651509,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "福建1注，江西1注，广东1注，共3注。",
+    "deadlineDate": "2025年09月29日",
+    "fetchTime": "2026-01-31 20:23:15"
+  },
+  {
+    "period": "2025086",
+    "date": "2025-07-29",
+    "redBalls": [
+      2,
+      6,
+      8,
+      10,
+      17,
+      24
+    ],
+    "blueBalls": [
+      6
+    ],
+    "sales": 345276906,
+    "poolAmount": 2535971590,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "黑龙江1注，上海2注，浙江1注，山东2注，河南1注，湖南3注，甘肃5注，青海1注，共16注。",
+    "deadlineDate": "2025年09月28日",
+    "fetchTime": "2026-01-31 20:23:16"
+  },
+  {
+    "period": "2025085",
+    "date": "2025-07-27",
+    "redBalls": [
+      11,
+      14,
+      15,
+      18,
+      21,
+      24
+    ],
+    "blueBalls": [
+      13
+    ],
+    "sales": 373432674,
+    "poolAmount": 2572231246,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "广东1注，云南11注，陕西5注，共17注。",
+    "deadlineDate": "2025年09月25日",
+    "fetchTime": "2026-01-31 20:23:17"
+  },
+  {
+    "period": "2025084",
+    "date": "2025-07-24",
+    "redBalls": [
+      6,
+      8,
+      10,
+      14,
+      24,
+      33
+    ],
+    "blueBalls": [
+      15
+    ],
+    "sales": 350903250,
+    "poolAmount": 2594607446,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，内蒙古2注，重庆1注，云南1注，深圳1注，共6注。",
+    "deadlineDate": "2025年09月22日",
+    "fetchTime": "2026-01-31 20:23:19"
+  },
+  {
+    "period": "2025083",
+    "date": "2025-07-22",
+    "redBalls": [
+      10,
+      15,
+      16,
+      17,
+      27,
+      29
+    ],
+    "blueBalls": [
+      12
+    ],
+    "sales": 352801672,
+    "poolAmount": 2565049782,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "浙江1注，山东1注，河南1注，湖北1注，湖南1注，广东1注，四川1注，深圳1注，共8注。",
+    "deadlineDate": "2025年09月22日",
+    "fetchTime": "2026-01-31 20:23:20"
+  },
+  {
+    "period": "2025082",
+    "date": "2025-07-20",
+    "redBalls": [
+      4,
+      6,
+      9,
+      14,
+      32,
+      33
+    ],
+    "blueBalls": [
+      11
+    ],
+    "sales": 378156970,
+    "poolAmount": 2558698192,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "浙江1注，江西1注，山东1注，云南1注，共4注。",
+    "deadlineDate": "2025年09月18日",
+    "fetchTime": "2026-01-31 20:23:21"
+  },
+  {
+    "period": "2025081",
+    "date": "2025-07-17",
+    "redBalls": [
+      3,
+      6,
+      18,
+      20,
+      23,
+      28
+    ],
+    "blueBalls": [
+      5
+    ],
+    "sales": 353894972,
+    "poolAmount": 2529126398,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "浙江2注，广东2注，四川1注，青海1注，共6注。",
+    "deadlineDate": "2025年09月15日",
+    "fetchTime": "2026-01-31 20:23:22"
+  },
+  {
+    "period": "2025080",
+    "date": "2025-07-15",
+    "redBalls": [
+      3,
+      7,
+      8,
+      10,
+      16,
+      19
+    ],
+    "blueBalls": [
+      5
+    ],
+    "sales": 350614738,
+    "poolAmount": 2502765112,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，内蒙古1注，江苏1注，安徽1注，湖北1注，广东2注，广西2注，四川2注，云南1注，新疆1注，共13注。",
+    "deadlineDate": "2025年09月15日",
+    "fetchTime": "2026-01-31 20:23:23"
+  },
+  {
+    "period": "2025079",
+    "date": "2025-07-13",
+    "redBalls": [
+      8,
+      11,
+      14,
+      15,
+      30,
+      32
+    ],
+    "blueBalls": [
+      5
+    ],
+    "sales": 380647944,
+    "poolAmount": 2518044933,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "浙江2注，广东3注，云南1注，共6注。",
+    "deadlineDate": "2025年09月11日",
+    "fetchTime": "2026-01-31 20:23:24"
+  },
+  {
+    "period": "2025078",
+    "date": "2025-07-10",
+    "redBalls": [
+      6,
+      15,
+      17,
+      30,
+      32,
+      33
+    ],
+    "blueBalls": [
+      14
+    ],
+    "sales": 350559496,
+    "poolAmount": 2491153983,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "共0注。",
+    "deadlineDate": "2025年09月08日",
+    "fetchTime": "2026-01-31 20:23:25"
+  },
+  {
+    "period": "2025077",
+    "date": "2025-07-08",
+    "redBalls": [
+      4,
+      7,
+      8,
+      15,
+      20,
+      21
+    ],
+    "blueBalls": [
+      15
+    ],
+    "sales": 354913968,
+    "poolAmount": 2412167034,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北2注，内蒙古1注，安徽2注，湖南2注，广西1注，四川1注，共9注。",
+    "deadlineDate": "2025年09月08日",
+    "fetchTime": "2026-01-31 20:23:26"
+  },
+  {
+    "period": "2025076",
+    "date": "2025-07-06",
+    "redBalls": [
+      2,
+      6,
+      9,
+      12,
+      14,
+      30
+    ],
+    "blueBalls": [
+      8
+    ],
+    "sales": 380376886,
+    "poolAmount": 2396570293,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "广东1注，云南3注，共4注。",
+    "deadlineDate": "2025年09月04日",
+    "fetchTime": "2026-01-31 20:23:27"
+  },
+  {
+    "period": "2025075",
+    "date": "2025-07-03",
+    "redBalls": [
+      10,
+      12,
+      14,
+      19,
+      20,
+      21
+    ],
+    "blueBalls": [
+      15
+    ],
+    "sales": 356433094,
+    "poolAmount": 2390134063,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "辽宁1注，江苏2注，江西1注，河南1注，湖北1注，湖南2注，广东3注，四川1注，共12注。",
+    "deadlineDate": "2025年09月01日",
+    "fetchTime": "2026-01-31 20:23:28"
+  },
+  {
+    "period": "2025074",
+    "date": "2025-07-01",
+    "redBalls": [
+      3,
+      4,
+      12,
+      20,
+      32,
+      33
+    ],
+    "blueBalls": [
+      13
+    ],
+    "sales": 357617458,
+    "poolAmount": 2407444608,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "北京1注，山西1注，内蒙古1注，浙江1注，山东1注，共5注。",
+    "deadlineDate": "2025年09月01日",
+    "fetchTime": "2026-01-31 20:23:29"
+  },
+  {
+    "period": "2025073",
+    "date": "2025-06-29",
+    "redBalls": [
+      2,
+      7,
+      10,
+      27,
+      30,
+      33
+    ],
+    "blueBalls": [
+      11
+    ],
+    "sales": 388648778,
+    "poolAmount": 2374540018,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "辽宁1注，上海3注，江苏1注，安徽1注，江西2注，重庆2注，广东3注，广西1注，四川3注，云南2注，共19注。",
+    "deadlineDate": "2025年08月28日",
+    "fetchTime": "2026-01-31 20:23:30"
+  },
+  {
+    "period": "2025072",
+    "date": "2025-06-26",
+    "redBalls": [
+      2,
+      14,
+      17,
+      25,
+      27,
+      29
+    ],
+    "blueBalls": [
+      5
+    ],
+    "sales": 359396990,
+    "poolAmount": 2421739287,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北1注，山东1注，湖南5注，深圳1注，共8注。",
+    "deadlineDate": "2025年08月25日",
+    "fetchTime": "2026-01-31 20:23:32"
+  },
+  {
+    "period": "2025071",
+    "date": "2025-06-24",
+    "redBalls": [
+      1,
+      12,
+      18,
+      23,
+      25,
+      28
+    ],
+    "blueBalls": [
+      7
+    ],
+    "sales": 357410052,
+    "poolAmount": 2406971013,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北1注，浙江1注，广东1注，共3注。",
+    "deadlineDate": "2025年08月25日",
+    "fetchTime": "2026-01-31 20:23:33"
+  },
+  {
+    "period": "2025070",
+    "date": "2025-06-22",
+    "redBalls": [
+      2,
+      3,
+      15,
+      21,
+      22,
+      33
+    ],
+    "blueBalls": [
+      6
+    ],
+    "sales": 388014508,
+    "poolAmount": 2371986371,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "内蒙古1注，广东2注，广西1注，深圳1注，共5注。",
+    "deadlineDate": "2025年08月21日",
+    "fetchTime": "2026-01-31 20:23:34"
+  },
+  {
+    "period": "2025069",
+    "date": "2025-06-19",
+    "redBalls": [
+      2,
+      4,
+      19,
+      23,
+      27,
+      30
+    ],
+    "blueBalls": [
+      5
+    ],
+    "sales": 367456356,
+    "poolAmount": 2342801953,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "内蒙古1注，广东1注，深圳1注，共3注。",
+    "deadlineDate": "2025年08月18日",
+    "fetchTime": "2026-01-31 20:23:35"
+  },
+  {
+    "period": "2025068",
+    "date": "2025-06-17",
+    "redBalls": [
+      5,
+      7,
+      8,
+      19,
+      20,
+      31
+    ],
+    "blueBalls": [
+      7
+    ],
+    "sales": 356576372,
+    "poolAmount": 2290992555,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "河北2注，辽宁1注，江苏1注，浙江3注，福建1注，山东5注，河南2注，广东5注，四川1注，贵州2注，陕西1注，共24注。",
+    "deadlineDate": "2025年08月18日",
+    "fetchTime": "2026-01-31 20:23:36"
+  },
+  {
+    "period": "2025067",
+    "date": "2025-06-15",
+    "redBalls": [
+      1,
+      5,
+      10,
+      17,
+      20,
+      22
+    ],
+    "blueBalls": [
+      5
+    ],
+    "sales": 389127714,
+    "poolAmount": 2377972199,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "山西1注，吉林4注，浙江2注，安徽1注，湖北1注，湖南1注，广东2注，宁夏1注，共13注。",
+    "deadlineDate": "2025年08月14日",
+    "fetchTime": "2026-01-31 20:23:37"
+  },
+  {
+    "period": "2025066",
+    "date": "2025-06-12",
+    "redBalls": [
+      6,
+      22,
+      24,
+      27,
+      28,
+      30
+    ],
+    "blueBalls": [
+      4
+    ],
+    "sales": 366359214,
+    "poolAmount": 2400049823,
+    "week": "周四",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "山西2注，上海2注，重庆1注，河南1注，广东3注，深圳1注，共10注。",
+    "deadlineDate": "2025年08月11日",
+    "fetchTime": "2026-01-31 20:23:38"
+  },
+  {
+    "period": "2025065",
+    "date": "2025-06-10",
+    "redBalls": [
+      6,
+      10,
+      13,
+      14,
+      15,
+      20
+    ],
+    "blueBalls": [
+      11
+    ],
+    "sales": 357848508,
+    "poolAmount": 2410421705,
+    "week": "周二",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "江苏2注，广东1注，陕西1注，共4注。",
+    "deadlineDate": "2025年08月11日",
+    "fetchTime": "2026-01-31 20:23:39"
+  },
+  {
+    "period": "2025064",
+    "date": "2025-06-08",
+    "redBalls": [
+      2,
+      10,
+      13,
+      22,
+      29,
+      33
+    ],
+    "blueBalls": [
+      16
+    ],
+    "sales": 389225746,
+    "poolAmount": 2388057766,
+    "week": "周日",
+    "prizeInfo": {
+      "": {
+        "count": 0,
+        "amount": 0
+      }
+    },
+    "firstPrizeAddress": "江苏1注，浙江2注，安徽1注，福建1注，江西4注，四川1注，共10注。",
+    "deadlineDate": "2025年08月07日",
+    "fetchTime": "2026-01-31 20:23:40"
+  }
+]

@@ -22,11 +22,57 @@ var formatUtil = {
   // 补零
   padZero: function(num) {
     return num < 10 ? '0' + num : '' + num;
+  },
+  
+  // 从奖金数组中获取指定等级的中奖注数
+  getPrizeCount: function(prizeInfo, level) {
+    if (!prizeInfo) return 0;
+    // prizeInfo 可能是数组或对象
+    if (prizeInfo.constructor === 'Array' || (prizeInfo.length !== undefined)) {
+      for (var i = 0; i < prizeInfo.length; i++) {
+        if (prizeInfo[i] && prizeInfo[i].level === level) {
+          return prizeInfo[i].count || 0;
+        }
+      }
+    } else if (level === 1 && prizeInfo.first) {
+      return prizeInfo.first.count || 0;
+    } else if (level === 2 && prizeInfo.second) {
+      return prizeInfo.second.count || 0;
+    }
+    return 0;
+  },
+  
+  // 从奖金数组中获取指定等级的奖金金额（格式化）
+  getPrizeAmount: function(prizeInfo, level) {
+    if (!prizeInfo) return '0';
+    var amount = 0;
+    // prizeInfo 可能是数组或对象
+    if (prizeInfo.constructor === 'Array' || (prizeInfo.length !== undefined)) {
+      for (var i = 0; i < prizeInfo.length; i++) {
+        if (prizeInfo[i] && prizeInfo[i].level === level) {
+          amount = prizeInfo[i].amount || 0;
+          break;
+        }
+      }
+    } else if (level === 1 && prizeInfo.first) {
+      amount = prizeInfo.first.amount || 0;
+    } else if (level === 2 && prizeInfo.second) {
+      amount = prizeInfo.second.amount || 0;
+    }
+    
+    // 格式化金额
+    if (amount > 10000) {
+      var wan = Math.round(amount / 10000);
+      return wan + '万';
+    }
+    return amount + '';
   }
 };
 
 module.exports = {
   formatAmount: formatUtil.formatAmount,
   toYi: formatUtil.toYi,
-  padZero: formatUtil.padZero
+  padZero: formatUtil.padZero,
+  getPrizeCount: formatUtil.getPrizeCount,
+  getPrizeAmount: formatUtil.getPrizeAmount
 };

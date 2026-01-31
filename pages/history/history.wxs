@@ -22,11 +22,30 @@ var formatUtil = {
       sum += balls[i];
     }
     return sum;
+  },
+  
+  // 从奖金数组中获取指定等级的中奖注数
+  getPrizeCount: function(prizeInfo, level) {
+    if (!prizeInfo) return 0;
+    // prizeInfo 可能是数组或对象
+    if (prizeInfo.constructor === 'Array' || (prizeInfo.length !== undefined)) {
+      for (var i = 0; i < prizeInfo.length; i++) {
+        if (prizeInfo[i] && prizeInfo[i].level === level) {
+          return prizeInfo[i].count || 0;
+        }
+      }
+    } else if (level === 1 && prizeInfo.first) {
+      return prizeInfo.first.count || 0;
+    } else if (level === 2 && prizeInfo.second) {
+      return prizeInfo.second.count || 0;
+    }
+    return 0;
   }
 };
 
 module.exports = {
   toYi: formatUtil.toYi,
   padZero: formatUtil.padZero,
-  sumRedBalls: formatUtil.sumRedBalls
+  sumRedBalls: formatUtil.sumRedBalls,
+  getPrizeCount: formatUtil.getPrizeCount
 };

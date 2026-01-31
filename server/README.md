@@ -1,138 +1,65 @@
-# 彩票数据服务器部署指南
+# 彩票数据后端服务
 
-## 📁 文件说明
+## 概述
+
+本后端服务提供彩票开奖数据的抓取、存储和 API 接口，支持双色球（SSQ）和大乐透（DLT）。
+
+## 架构
 
 ```
 server/
-├── lottery_fetcher.py   # 数据抓取脚本（从中彩网获取数据）
-├── api_server.py        # API服务器（供小程序调用）
-├── README.md            # 本说明文档
-└── data/                # 数据存储目录（自动创建）
-    ├── ssq_history.json # 双色球历史数据
-    └── dlt_history.json # 大乐透历史数据
+├── database.py        # 数据库模块（SQLite）
+├── lottery_fetcher.py # 数据爬虫
+├── api_server.py      # API 服务器（Flask）
+├── lottery.db         # SQLite 数据库文件
+└── data/              # JSON 数据备份
+    ├── ssq_history.json
+    └── dlt_history.json
 ```
 
-## 🚀 快速开始
+## 快速开始
 
 ### 1. 安装依赖
 
 ```bash
-pip install requests flask flask-cors
+pip install flask flask-cors schedule requests
 ```
 
-### 2. 初始化历史数据
-
-首次运行时，需要抓取历史数据：
+### 2. 初始化数据库
 
 ```bash
-cd server
-python lottery_fetcher.py init
+python server/database.py
 ```
 
-这将从中彩网获取最近100期的双色球和大乐透数据。
+这会创建 `lottery.db` 数据库并从 `data/` 目录导入现有的 JSON 数据。
 
-### 3. 启动API服务器
+### 3. 启动 API 服务器
 
 ```bash
-python api_server.py
+python server/api_server.py
 ```
 
-服务器将在 `http://0.0.0.0:5000` 启动。
+服务器将在 `http://localhost:5000` 启动。
 
-### 4. 测试API
+## API 接口
 
-```bash
-# 获取双色球历史数据
-curl "http://localhost:5000/api/lottery/history?lotteryType=ssq&count=10"
-
-# 获取大乐透最新数据
-curl "http://localhost:5000/api/lottery/latest?lotteryType=dlt"
-
-# 获取指定期号
-curl "http://localhost:5000/api/lottery/draw?lotteryType=ssq&issue=2026013"
-```
-
-## ⏰ 配置定时任务
-
-### Linux (使用 crontab)
-
-```bash
-# 编辑定时任务
-crontab -e
-
-# 添加以下内容（每天21:30自动更新数据）
-30 21 * * * cd /path/to/server && python lottery_fetcher.py update >> /var/log/lottery_update.log 2>&1
-```
-
-### Windows (使用任务计划程序)
-
-1. 打开"任务计划程序"
-2. 创建基本任务
-3. 设置触发器：每天 21:30
-4. 操作：启动程序
-   - 程序：`python`
-   - 参数：`lottery_fetcher.py update`
-   - 起始位置：`C:\path\to\server`
-
-### 使用 systemd (Linux 推荐)
-
-创建服务文件 `/etc/systemd/system/lottery-api.service`:
-
-```ini
-[Unit]
-Description=Lottery API Server
-After=network.target
-
-[Service]
-Type=simple
-User=www-data
-WorkingDirectory=/path/to/server
-ExecStart=/usr/bin/python3 api_server.py
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-
-启动服务：
-
-```bash
-sudo systemctl enable lottery-api
-sudo systemctl start lottery-api
-```
-
-## 📡 API 接口文档
-
-### 1. 获取历史数据
+### 获取历史数据
 
 ```
 GET /api/lottery/history
 ```
 
 参数：
-- `lotteryType`: 彩票类型 (`ssq` 或 `dlt`)
-- `count`: 获取期数（默认100）
+- `lotteryType`: 彩票类型，`ssq`（双色球）或 `dlt`（大乐透）
+- `count`: 获取期数，默认 100
+- `offset`: 偏移量，默认 0
 
-响应示例：
-```json
-{
-  "code": 0,
-  "message": "成功",
-  "data": [
-    {
-      "period": "2026013",
-      "date": "2026-01-29",
-      "redBalls": [4, 9, 12, 13, 16, 20],
-      "blueBalls": [1],
-      "sales": 380549690,
-      "poolAmount": 2961315457,
-      "prizeInfo": {...}
-    }
-  ]
-}
+示例：
+```bash
+curl "http://localhost:5000/api/lottery/history?lotteryType=ssq&count=10"
 ```
 
-### 2. 获取最新数据
+### 获取最新数据
 
 ```
 GET /api/lottery/latest
@@ -142,7 +69,7 @@ GET /api/lottery/latest
 - `lotteryType`: 彩票类型
 - `lastPeriod`: 本地最新期号（可选，用于检查是否有新数据）
 
-### 3. 获取指定期号
+### 获取指定期号
 
 ```
 GET /api/lottery/draw
@@ -152,7 +79,7 @@ GET /api/lottery/draw
 - `lotteryType`: 彩票类型
 - `issue`: 期号
 
-### 4. 获取统计数据
+### 获取统计数据
 
 ```
 GET /api/lottery/statistics
@@ -160,93 +87,110 @@ GET /api/lottery/statistics
 
 参数：
 - `lotteryType`: 彩票类型
-- `periods`: 统计期数（默认30）
+- `periods`: 统计期数，默认 30
 
-## 🔧 小程序端配置
+### 手动更新数据
 
-### 1. 修改服务器地址
-
-编辑 `services/lotteryApi.js`，将 `SERVER_BASE_URL` 改为你的服务器地址：
-
-```javascript
-const SERVER_BASE_URL = 'https://your-domain.com';
+```
+POST /api/lottery/refresh
 ```
 
-### 2. 配置小程序合法域名
-
-在微信公众平台 -> 开发管理 -> 开发设置 -> 服务器域名中，添加你的服务器域名到 `request合法域名`。
-
-### 3. 修改 app.js 使用真实数据
-
-将 `app.js` 中的 `initMockData()` 替换为从服务器获取数据：
-
-```javascript
-const lotteryApi = require('./services/lotteryApi');
-
-App({
-  globalData: {
-    // ... 其他配置
-    historyData: {
-      ssq: [],
-      dlt: []
-    }
-  },
-
-  onLaunch() {
-    this.loadRealData();
-  },
-
-  // 从服务器加载真实数据
-  async loadRealData() {
-    try {
-      const ssqData = await lotteryApi.fetchHistoryData('ssq', 100);
-      const dltData = await lotteryApi.fetchHistoryData('dlt', 100);
-      
-      this.globalData.historyData.ssq = ssqData;
-      this.globalData.historyData.dlt = dltData;
-      
-      console.log('数据加载成功');
-    } catch (err) {
-      console.error('数据加载失败:', err);
-      // 失败时使用模拟数据
-      this.initMockData();
-    }
-  }
-});
+Body（JSON）：
+```json
+{
+  "lotteryType": "all"  // 或 "ssq" / "dlt"
+}
 ```
 
-## 🔒 安全建议
+### 健康检查
 
-1. **使用 HTTPS**：生产环境务必使用 HTTPS
-2. **添加访问限制**：可以添加 API Key 或 IP 白名单
-3. **数据备份**：定期备份 `data/` 目录
-4. **日志监控**：监控抓取和API访问日志
+```
+GET /health
+```
 
-## ❓ 常见问题
+## 定时任务
 
-### Q: 抓取数据失败？
+服务器启动后会自动运行定时任务：
+- 每天 21:45 更新数据（开奖后）
+- 每天 08:00 更新数据（确保数据最新）
 
-A: 检查网络连接，中彩网可能有访问限制。可以尝试：
-- 添加代理
-- 调整请求间隔
-- 更换 User-Agent
+## 数据格式
 
-### Q: 期号计算不准确？
+### 开奖数据结构
 
-A: 期号计算是估算的，实际应该根据开奖日历。可以手动指定期号：
+```json
+{
+  "period": "2026013",
+  "date": "2026-01-29",
+  "redBalls": [4, 9, 12, 13, 16, 20],
+  "blueBalls": [1],
+  "sales": 380549690,
+  "poolAmount": 2961315457,
+  "week": "周四",
+  "prizeInfo": {},
+  "firstPrizeAddress": "重庆1注，广东1注...",
+  "deadlineDate": "2026年03月31日",
+  "fetchTime": "2026-01-31 17:58:11"
+}
+```
+
+## 手动抓取数据
+
+如果需要手动抓取更多历史数据：
+
 ```bash
-python lottery_fetcher.py fetch ssq 2026013
+python server/lottery_fetcher.py
 ```
 
-### Q: 小程序请求失败？
+首次运行会抓取最近 100 期数据，之后只更新最近 10 期。
 
-A: 检查：
-1. 服务器是否正常运行
-2. 域名是否已添加到小程序合法域名
-3. 是否使用 HTTPS
+## 期号规则
 
-## 📞 数据来源
+### 双色球
+- 格式：`YYYYNNN`，如 `2026013`
+- 每年约 150 期
+- 开奖日：周二、周四、周日
 
-数据来自中国福利彩票官方网站：https://www.zhcw.com/
+### 大乐透
+- 格式：`YYNNN`，如 `26012`
+- 每年约 150 期
+- 开奖日：周一、周三、周六
 
-**免责声明**：本项目仅供学习交流，请遵守相关法律法规。
+**注意**：期号在年末会从 `25150` 跳转到 `26001`，不是连续递增。
+
+## 生产部署
+
+1. 使用 Gunicorn 或 uWSGI 替代 Flask 开发服务器
+2. 配置 Nginx 反向代理
+3. 设置 systemd 服务自动启动
+4. 配置 HTTPS
+
+示例 systemd 服务文件：
+
+```ini
+[Unit]
+Description=Lottery API Server
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/path/to/server
+ExecStart=/usr/bin/python3 api_server.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+## 小程序配置
+
+在 `app.js` 中配置 API 地址：
+
+```javascript
+globalData: {
+  apiBaseUrl: 'http://localhost:5000',  // 开发环境
+  // apiBaseUrl: 'https://your-server.com',  // 生产环境
+}
+```
+
+**注意**：微信小程序需要在后台配置合法域名才能访问外部 API。

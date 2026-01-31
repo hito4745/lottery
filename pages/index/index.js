@@ -229,11 +229,54 @@ Page({
   // 查看开奖详情
   viewDrawDetail(e) {
     const period = e.currentTarget.dataset.period;
-    wx.showModal({
-      title: `第 ${period} 期详情`,
-      content: '详情功能开发中...',
-      showCancel: false
-    });
+    const type = this.data.currentLottery;
+    const history = app.globalData.historyData[type];
+    
+    // 从历史数据中查找该期数据
+    const drawData = history.find(item => item.period === period);
+    
+    if (drawData) {
+      // 格式化奖金信息
+      let prizeText = '';
+      if (drawData.prizeInfo && Array.isArray(drawData.prizeInfo)) {
+        const levelNames = ['一等奖', '二等奖', '三等奖', '四等奖', '五等奖', '六等奖'];
+        drawData.prizeInfo.forEach((prize, index) => {
+          if (prize && prize.count > 0 && index < 6) {
+            const amount = prize.amount > 10000 
+              ? Math.round(prize.amount / 10000) + '万' 
+              : prize.amount;
+            prizeText += `${levelNames[index]}: ${prize.count}注 × ${amount}元\n`;
+          }
+        });
+      }
+      
+      // 格式化号码
+      const redBalls = drawData.redBalls.map(n => n < 10 ? '0' + n : n).join(' ');
+      const blueBalls = drawData.blueBalls.map(n => n < 10 ? '0' + n : n).join(' ');
+      
+      // 格式化销售额和奖池
+      const sales = drawData.sales ? (drawData.sales / 100000000).toFixed(2) + '亿' : '未知';
+      const pool = drawData.poolAmount ? (drawData.poolAmount / 100000000).toFixed(2) + '亿' : '未知';
+      
+      const content = `开奖日期: ${drawData.date}\n\n` +
+        `红球: ${redBalls}\n` +
+        `蓝球: ${blueBalls}\n\n` +
+        `销售额: ${sales}\n` +
+        `奖池: ${pool}\n\n` +
+        `${prizeText}`;
+      
+      wx.showModal({
+        title: `第 ${period} 期开奖详情`,
+        content: content,
+        showCancel: false,
+        confirmText: '知道了'
+      });
+    } else {
+      wx.showToast({
+        title: '未找到该期数据',
+        icon: 'none'
+      });
+    }
   },
 
   // 下拉刷新

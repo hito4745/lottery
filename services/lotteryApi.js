@@ -3,8 +3,11 @@
  * 用于从中彩网获取真实开奖数据
  */
 
-// 你的服务器地址（需要替换为你自己的服务器）
-const SERVER_BASE_URL = 'https://your-server.com';
+// 你的服务器地址
+// 本地开发时使用: http://localhost:5000
+// 真机调试时使用: http://你的电脑IP:5000 (如 http://192.168.42.55:5000)
+// 生产环境使用: https://your-server.com
+const SERVER_BASE_URL = 'http://192.168.42.55:5000';
 
 // 彩票类型配置
 const LOTTERY_CONFIG = {

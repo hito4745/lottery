@@ -45,14 +45,14 @@
     <view class="prize-info">
       <view class="prize-item">
         <text class="prize-label">一等奖</text>
-        <text class="prize-count">{{latestDraw.prizeInfo.first.count}} 注</text>
-        <text class="prize-amount">{{util.formatAmount(latestDraw.prizeInfo.first.amount)}}元</text>
+        <text class="prize-count">{{util.getPrizeCount(latestDraw.prizeInfo, 1)}} 注</text>
+        <text class="prize-amount">{{util.getPrizeAmount(latestDraw.prizeInfo, 1)}}元</text>
       </view>
       <view class="prize-divider"></view>
       <view class="prize-item">
         <text class="prize-label">二等奖</text>
-        <text class="prize-count">{{latestDraw.prizeInfo.second.count}} 注</text>
-        <text class="prize-amount">{{util.formatAmount(latestDraw.prizeInfo.second.amount)}}元</text>
+        <text class="prize-count">{{util.getPrizeCount(latestDraw.prizeInfo, 2)}} 注</text>
+        <text class="prize-amount">{{util.getPrizeAmount(latestDraw.prizeInfo, 2)}}元</text>
       </view>
     </view>
 

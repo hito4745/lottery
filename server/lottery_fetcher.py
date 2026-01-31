@@ -1,549 +1,483 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-彩票数据抓取脚本
-用于从中彩网获取双色球和大乐透开奖数据
-可配置为定时任务每天自动运行
-
-期号格式说明：
-- 双色球（ssq）：完整年份 + 3位序号，如 2026013 表示2026年第13期，最大期数 2025150
-- 大乐透（dlt）：年份后两位 + 3位序号，如 26012 表示2026年第12期，最大期数 25150
-- 每年最大期数约为 150 期
+彩票数据爬虫
+从官方API抓取双色球和大乐透开奖数据，写入数据库
 """
 
 import requests
 import json
-import re
-import os
 import time
-from datetime import datetime, timedelta
-
-# 配置
-DATA_DIR = './data'  # 数据存储目录
-SSQ_DATA_FILE = os.path.join(DATA_DIR, 'ssq_history.json')
-DLT_DATA_FILE = os.path.join(DATA_DIR, 'dlt_history.json')
-
-# 每年最大期数
-MAX_ISSUE_PER_YEAR = 150
-
-# 请求头
-HEADERS = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/116.0',
-    'Accept': '*/*',
-    'Accept-Language': 'zh-CN,zh;q=0.8,zh-TW;q=0.7,zh-HK;q=0.5,en-US;q=0.3,en;q=0.2',
-    'Accept-Encoding': 'gzip, deflate, br',
-    'Connection': 'keep-alive',
-    'Referer': 'https://www.zhcw.com/',
-}
-
-# 彩票配置
-LOTTERY_CONFIG = {
-    'ssq': {
-        'lotteryId': '1',
-        'name': '双色球',
-        'data_file': SSQ_DATA_FILE,
-        # 双色球期号格式：完整年份 + 3位序号，如 2026013
-        'issue_format': 'full_year'  # 完整年份格式
-    },
-    'dlt': {
-        'lotteryId': '281',
-        'name': '大乐透',
-        'data_file': DLT_DATA_FILE,
-        # 大乐透期号格式：年份后两位 + 3位序号，如 26012
-        'issue_format': 'short_year'  # 短年份格式
-    }
-}
+import re
+from datetime import datetime
+from database import init_database, insert_lottery_data, get_latest_period, get_data_count
 
 
-def format_issue(lottery_type, year, issue_num):
-    """
-    根据彩票类型格式化期号
+class LotteryFetcher:
+    """彩票数据抓取器"""
     
-    Args:
-        lottery_type: 彩票类型 'ssq' 或 'dlt'
-        year: 年份（完整年份，如 2026）
-        issue_num: 期号序号（1-150）
-    
-    Returns:
-        str: 格式化后的期号
-    """
-    config = LOTTERY_CONFIG.get(lottery_type)
-    if not config:
-        raise ValueError(f"不支持的彩票类型: {lottery_type}")
-    
-    if config['issue_format'] == 'full_year':
-        # 双色球：完整年份 + 3位序号，如 2026013
-        return f"{year}{str(issue_num).zfill(3)}"
-    else:
-        # 大乐透：年份后两位 + 3位序号，如 26012
-        year_short = str(year)[2:]
-        return f"{year_short}{str(issue_num).zfill(3)}"
-
-
-def parse_issue(lottery_type, issue):
-    """
-    解析期号，返回年份和期号序号
-    
-    Args:
-        lottery_type: 彩票类型 'ssq' 或 'dlt'
-        issue: 期号字符串
-    
-    Returns:
-        tuple: (年份, 期号序号)
-    """
-    config = LOTTERY_CONFIG.get(lottery_type)
-    if not config:
-        raise ValueError(f"不支持的彩票类型: {lottery_type}")
-    
-    if config['issue_format'] == 'full_year':
-        # 双色球：2026013 -> (2026, 13)
-        year = int(issue[:4])
-        issue_num = int(issue[4:])
-    else:
-        # 大乐透：26012 -> (2026, 12)
-        year_short = int(issue[:2])
-        # 假设 00-99 对应 2000-2099
-        year = 2000 + year_short
-        issue_num = int(issue[2:])
-    
-    return year, issue_num
-
-
-def get_prev_issue(lottery_type, year, issue_num):
-    """
-    获取上一期的年份和期号
-    
-    Args:
-        lottery_type: 彩票类型
-        year: 当前年份
-        issue_num: 当前期号序号
-    
-    Returns:
-        tuple: (上一期年份, 上一期期号序号)
-    """
-    if issue_num > 1:
-        return year, issue_num - 1
-    else:
-        # 跨年，回到上一年的最后一期
-        return year - 1, MAX_ISSUE_PER_YEAR
-
-
-def get_next_issue(lottery_type, year, issue_num):
-    """
-    获取下一期的年份和期号
-    
-    Args:
-        lottery_type: 彩票类型
-        year: 当前年份
-        issue_num: 当前期号序号
-    
-    Returns:
-        tuple: (下一期年份, 下一期期号序号)
-    """
-    if issue_num < MAX_ISSUE_PER_YEAR:
-        return year, issue_num + 1
-    else:
-        # 跨年，进入下一年的第一期
-        return year + 1, 1
-
-
-def fetch_draw_data(lottery_type, issue):
-    """
-    获取指定期号的开奖数据
-    
-    Args:
-        lottery_type: 彩票类型 'ssq' 或 'dlt'
-        issue: 期号，双色球如 '2026013'，大乐透如 '26012'
-    
-    Returns:
-        dict: 开奖数据
-    """
-    config = LOTTERY_CONFIG.get(lottery_type)
-    if not config:
-        raise ValueError(f"不支持的彩票类型: {lottery_type}")
-    
-    # 构建请求URL
-    timestamp = int(time.time() * 1000)
-    callback = f'jQuery_{timestamp}'
-    
-    url = 'https://jc.zhcw.com/port/client_json.php'
-    params = {
-        'callback': callback,
-        'transactionType': '10001002',
-        'lotteryId': config['lotteryId'],
-        'issue': issue,
-        'tt': str(time.time()),
-        '_': str(timestamp)
-    }
-    
-    try:
-        response = requests.get(url, params=params, headers=HEADERS, timeout=10)
-        response.raise_for_status()
-        
-        # 解析JSONP响应
-        text = response.text
-        # 提取JSON部分
-        match = re.search(r'\((.*)\)', text, re.DOTALL)
-        if match:
-            json_str = match.group(1)
-            data = json.loads(json_str)
-            
-            if data.get('resCode') == '000000':
-                return parse_draw_data(data, lottery_type)
-            else:
-                # print(f"API返回错误: {data.get('message')}")
-                return None
-        else:
-            print(f"无法解析响应: {text[:200]}")
-            return None
-            
-    except requests.RequestException as e:
-        print(f"请求失败: {e}")
-        return None
-    except json.JSONDecodeError as e:
-        print(f"JSON解析失败: {e}")
-        return None
-
-
-def parse_draw_data(raw_data, lottery_type):
-    """
-    解析原始开奖数据
-    
-    Args:
-        raw_data: 原始API响应数据
-        lottery_type: 彩票类型
-    
-    Returns:
-        dict: 格式化后的开奖数据
-    """
-    try:
-        # 解析红球/前区号码
-        front_nums = raw_data.get('frontWinningNum', '').strip()
-        red_balls = [int(n) for n in front_nums.split(' ') if n]
-        
-        # 解析蓝球/后区号码
-        back_nums = raw_data.get('backWinningNum', '').strip()
-        blue_balls = [int(n) for n in back_nums.split(' ') if n]
-        
-        # 解析奖项详情
-        prize_info = {}
-        winner_details = raw_data.get('winnerDetails', [])
-        if winner_details:
-            for item in winner_details:
-                level = item.get('awardLevel', '')
-                prize_info[level] = {
-                    'count': int(item.get('awardCount', 0) or 0),
-                    'amount': int(item.get('awardMoney', 0) or 0)
-                }
-        
-        # 安全转换数值（处理可能的浮点数字符串）
-        def safe_int(value, default=0):
-            if value is None:
-                return default
-            try:
-                # 先转为 float 再转为 int，处理 "799554979.43" 这样的字符串
-                return int(float(value))
-            except (ValueError, TypeError):
-                return default
-        
-        return {
-            'period': raw_data.get('issue', ''),
-            'date': raw_data.get('openTime', ''),
-            'redBalls': sorted(red_balls),
-            'blueBalls': sorted(blue_balls),
-            'sales': safe_int(raw_data.get('saleMoney', 0)),
-            'poolAmount': safe_int(raw_data.get('prizePoolMoney', 0)),
-            'week': raw_data.get('week', ''),
-            'prizeInfo': prize_info,
-            'firstPrizeAddress': raw_data.get('firstPrizeAddress', ''),
-            'deadlineDate': raw_data.get('deadlineAwardDate', ''),
-            'fetchTime': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    def __init__(self):
+        self.headers = {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+            'Accept': 'application/json, text/javascript, */*; q=0.01',
+            'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
+            'Connection': 'keep-alive',
+            'Referer': 'https://www.lottery.gov.cn/',
         }
-    except Exception as e:
-        print(f"解析数据失败: {e}")
-        return None
-
-
-def load_history_data(lottery_type):
-    """
-    加载本地历史数据
+        self.session = requests.Session()
+        self.session.headers.update(self.headers)
     
-    Args:
-        lottery_type: 彩票类型
-    
-    Returns:
-        list: 历史数据列表
-    """
-    config = LOTTERY_CONFIG.get(lottery_type)
-    if not config:
+    def fetch_ssq_history_batch(self, page_size=100, page_no=1):
+        """
+        批量抓取双色球历史数据
+        使用中彩网官方API
+        
+        Args:
+            page_size: 每页数量，最大100
+            page_no: 页码
+        
+        Returns:
+            list: 开奖数据列表
+        """
+        url = f'https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice?name=ssq&issueCount=&issueStart=&issueEnd=&dayStart=&dayEnd=&pageNo={page_no}&pageSize={page_size}&week=&systemType=PC'
+        
+        try:
+            response = self.session.get(url, timeout=15)
+            response.raise_for_status()
+            data = response.json()
+            
+            if data.get('state') == 0 and data.get('result'):
+                results = []
+                for result in data['result']:
+                    # 解析红球和蓝球
+                    red_str = result.get('red', '')
+                    blue_str = result.get('blue', '')
+                    
+                    red_balls = [int(x) for x in red_str.split(',') if x]
+                    blue_balls = [int(x) for x in blue_str.split(',') if x]
+                    
+                    # 解析奖金信息
+                    prize_info = []
+                    prize_grades = result.get('prizegrades', [])
+                    for grade in prize_grades:
+                        type_money = grade.get('typemoney', '0') or '0'
+                        type_money = type_money.replace(',', '') if type_money else '0'
+                        prize_info.append({
+                            'level': int(grade.get('type', 0) or 0),
+                            'count': int(grade.get('typenum', 0) or 0),
+                            'amount': int(type_money) if type_money else 0
+                        })
+                    
+                    results.append({
+                        'period': result.get('code'),
+                        'date': result.get('date'),
+                        'redBalls': red_balls,
+                        'blueBalls': blue_balls,
+                        'sales': int(result.get('sales', 0) or 0),
+                        'poolAmount': int(result.get('poolmoney', 0) or 0),
+                        'week': result.get('week', ''),
+                        'prizeInfo': prize_info,
+                        'firstPrizeAddress': result.get('content', ''),
+                        'deadlineDate': result.get('fTime', ''),
+                        'fetchTime': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+                    })
+                
+                return results
+        except Exception as e:
+            print(f"批量抓取双色球失败: {e}")
+        
         return []
     
-    data_file = config['data_file']
-    
-    if os.path.exists(data_file):
+    def fetch_ssq_detail(self, issue):
+        """
+        抓取双色球指定期号的详细数据
+        使用中彩网官方API
+        
+        Args:
+            issue: 期号，如 '2026013'
+        
+        Returns:
+            dict: 开奖数据
+        """
+        # 中彩网官方API
+        url = f'https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice?name=ssq&issueCount=&issueStart=&issueEnd=&dayStart=&dayEnd=&pageNo=1&pageSize=1&week=&systemType=PC&issue={issue}'
+        
         try:
-            with open(data_file, 'r', encoding='utf-8') as f:
-                return json.load(f)
+            response = self.session.get(url, timeout=10)
+            response.raise_for_status()
+            data = response.json()
+            
+            if data.get('state') == 0 and data.get('result'):
+                result = data['result'][0]
+                
+                # 解析红球和蓝球
+                red_str = result.get('red', '')
+                blue_str = result.get('blue', '')
+                
+                red_balls = [int(x) for x in red_str.split(',') if x]
+                blue_balls = [int(x) for x in blue_str.split(',') if x]
+                
+                # 解析奖金信息
+                prize_info = []
+                prize_grades = result.get('prizegrades', [])
+                for grade in prize_grades:
+                    type_money = grade.get('typemoney', '0') or '0'
+                    type_money = type_money.replace(',', '') if type_money else '0'
+                    prize_info.append({
+                        'level': int(grade.get('type', 0) or 0),
+                        'count': int(grade.get('typenum', 0) or 0),
+                        'amount': int(type_money) if type_money else 0
+                    })
+                
+                return {
+                    'period': result.get('code'),
+                    'date': result.get('date'),
+                    'redBalls': red_balls,
+                    'blueBalls': blue_balls,
+                    'sales': int(result.get('sales', 0)),
+                    'poolAmount': int(result.get('poolmoney', 0)),
+                    'week': result.get('week', ''),
+                    'prizeInfo': prize_info,
+                    'firstPrizeAddress': result.get('content', ''),
+                    'deadlineDate': result.get('fTime', ''),
+                    'fetchTime': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+                }
         except Exception as e:
-            print(f"加载历史数据失败: {e}")
-            return []
-    return []
-
-
-def save_history_data(lottery_type, data):
-    """
-    保存历史数据到本地
-    
-    Args:
-        lottery_type: 彩票类型
-        data: 数据列表
-    """
-    config = LOTTERY_CONFIG.get(lottery_type)
-    if not config:
-        return
-    
-    # 确保目录存在
-    os.makedirs(DATA_DIR, exist_ok=True)
-    
-    data_file = config['data_file']
-    
-    try:
-        with open(data_file, 'w', encoding='utf-8') as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
-        print(f"数据已保存到: {data_file}")
-    except Exception as e:
-        print(f"保存数据失败: {e}")
-
-
-def get_latest_issue(lottery_type):
-    """
-    获取最新期号（估算）
-    根据当前日期和开奖规则计算
-    
-    Args:
-        lottery_type: 彩票类型
-    
-    Returns:
-        str: 期号
-    """
-    today = datetime.now()
-    year = today.year
-    
-    # 简单估算期号（实际应该根据开奖日历计算）
-    # 双色球：每周二、四、日开奖，一年约150期
-    # 大乐透：每周一、三、六开奖，一年约150期
-    
-    day_of_year = today.timetuple().tm_yday
-    # 每周约3期，估算当前期号
-    estimated_issue = (day_of_year // 7) * 3 + 1
-    # 限制最大期号为150
-    estimated_issue = min(estimated_issue, MAX_ISSUE_PER_YEAR)
-    
-    return format_issue(lottery_type, year, estimated_issue)
-
-
-def fetch_recent_draws(lottery_type, count=10):
-    """
-    获取最近几期的开奖数据
-    
-    Args:
-        lottery_type: 彩票类型
-        count: 获取期数
-    
-    Returns:
-        list: 开奖数据列表
-    """
-    results = []
-    
-    # 加载现有数据
-    history = load_history_data(lottery_type)
-    existing_periods = {item['period'] for item in history}
-    
-    # 获取最新期号并向前遍历
-    latest_issue = get_latest_issue(lottery_type)
-    print(f"开始获取 {LOTTERY_CONFIG[lottery_type]['name']} 数据，预估最新期号: {latest_issue}")
-    
-    # 解析最新期号
-    year, issue_num = parse_issue(lottery_type, latest_issue)
-    
-    # 尝试获取最近的期数
-    attempts = 0
-    max_attempts = count + 30  # 多尝试一些，因为有些期号可能不存在
-    
-    while len(results) < count and attempts < max_attempts:
-        attempts += 1
+            print(f"抓取双色球 {issue} 期失败: {e}")
         
-        # 格式化当前期号
-        issue = format_issue(lottery_type, year, issue_num)
-        
-        # 跳过已存在的期号
-        if issue in existing_periods:
-            print(f"期号 {issue} 已存在，跳过")
-            year, issue_num = get_prev_issue(lottery_type, year, issue_num)
-            continue
-        
-        print(f"正在获取期号: {issue}")
-        data = fetch_draw_data(lottery_type, issue)
-        
-        if data:
-            results.append(data)
-            print(f"成功: {issue} - 红球: {data['redBalls']}, 蓝球: {data['blueBalls']}")
-        
-        # 获取上一期
-        year, issue_num = get_prev_issue(lottery_type, year, issue_num)
-        
-        # 避免请求过快
-        time.sleep(0.5)
+        return None
     
-    return results
-
-
-def update_all_data():
-    """
-    更新所有彩票数据
-    """
-    print("=" * 50)
-    print(f"开始更新彩票数据 - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print("=" * 50)
-    
-    for lottery_type in ['ssq', 'dlt']:
-        print(f"\n--- 更新 {LOTTERY_CONFIG[lottery_type]['name']} ---")
+    def fetch_dlt_history_batch(self, page_size=30, page_no=1):
+        """
+        批量抓取大乐透历史数据
+        使用体彩网官方API (更稳定)
         
-        # 加载现有数据
-        history = load_history_data(lottery_type)
-        print(f"现有数据: {len(history)} 期")
+        Args:
+            page_size: 每页数量，最大30
+            page_no: 页码
         
-        # 获取新数据
-        new_data = fetch_recent_draws(lottery_type, count=5)
+        Returns:
+            list: 开奖数据列表
+        """
+        url = f'https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize={page_size}&isVerify=1&pageNo={page_no}'
         
-        if new_data:
-            # 合并数据（新数据在前）
-            existing_periods = {item['period'] for item in history}
-            for item in new_data:
-                if item['period'] not in existing_periods:
-                    history.insert(0, item)
+        headers = {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/116.0',
+            'Accept': 'application/json, text/javascript, */*; q=0.01',
+            'Accept-Language': 'zh-CN,zh;q=0.8,zh-TW;q=0.7,zh-HK;q=0.5,en-US;q=0.3,en;q=0.2',
+            'Origin': 'https://static.sporttery.cn',
+            'Referer': 'https://static.sporttery.cn/',
+        }
+        
+        try:
+            response = requests.get(url, headers=headers, timeout=15)
+            response.raise_for_status()
+            data = response.json()
             
-            # 按期号排序（降序）
-            history.sort(key=lambda x: x['period'], reverse=True)
+            if data.get('success') and data.get('value', {}).get('list'):
+                results = []
+                for item in data['value']['list']:
+                    # 解析开奖号码: "01 02 09 22 25 01 06" -> 前5个红球 + 后2个蓝球
+                    draw_result = item.get('lotteryDrawResult', '')
+                    numbers = [int(x) for x in draw_result.split() if x]
+                    red_balls = numbers[:5] if len(numbers) >= 5 else numbers
+                    blue_balls = numbers[5:7] if len(numbers) >= 7 else []
+                    
+                    # 解析奖金信息
+                    prize_info = []
+                    prize_list = item.get('prizeLevelList', [])
+                    for prize in prize_list:
+                        group = prize.get('group', '')
+                        # group: 101=一等奖, 201=一等奖追加, 301=二等奖, 401=二等奖追加, ...
+                        level = int(group[0]) if group else 0
+                        is_add = group.endswith('01') and int(group) > 100 and int(group) % 200 == 1
+                        
+                        stake_amount = prize.get('stakeAmountFormat', '0') or '0'
+                        stake_count = prize.get('stakeCount', '0') or '0'
+                        
+                        prize_info.append({
+                            'level': level,
+                            'group': group,
+                            'prizeLevel': prize.get('prizeLevel', ''),
+                            'count': int(stake_count.replace(',', '')) if isinstance(stake_count, str) else int(stake_count),
+                            'amount': int(stake_amount.replace(',', '')) if isinstance(stake_amount, str) else int(stake_amount),
+                            'isAdd': is_add
+                        })
+                    
+                    # 解析销售额和奖池
+                    sales = item.get('totalSaleAmount', '0') or '0'
+                    if isinstance(sales, str):
+                        sales = sales.replace(',', '')
+                    
+                    pool = item.get('poolBalanceAfterdraw', '0') or '0'
+                    if isinstance(pool, str):
+                        pool = pool.replace(',', '')
+                    
+                    results.append({
+                        'period': item.get('lotteryDrawNum', ''),
+                        'date': item.get('lotteryDrawTime', ''),
+                        'redBalls': red_balls,
+                        'blueBalls': blue_balls,
+                        'sales': int(float(sales)) if sales else 0,
+                        'poolAmount': int(float(pool)) if pool else 0,
+                        'week': '',
+                        'prizeInfo': prize_info,
+                        'firstPrizeAddress': '',
+                        'deadlineDate': item.get('lotteryPaidEndTime', ''),
+                        'fetchTime': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+                    })
+                
+                return results
+        except Exception as e:
+            print(f"批量抓取大乐透失败: {e}")
+        
+        return []
+    
+    def fetch_dlt_detail(self, issue):
+        """
+        抓取大乐透指定期号的详细数据
+        使用体彩网官方API
+        
+        Args:
+            issue: 期号，如 '26012'
+        
+        Returns:
+            dict: 开奖数据
+        """
+        # 使用批量接口获取单期数据
+        results = self.fetch_dlt_history_batch(page_size=1, page_no=1)
+        if results:
+            # 检查是否是请求的期号
+            for result in results:
+                if result.get('period') == issue:
+                    return result
+        
+        # 如果批量接口没有返回指定期号，尝试旧接口
+        url = f'https://www.lottery.gov.cn/api/lottery_kj_detail_new.jspx?_ltype=dlt&_term={issue}'
+        
+        try:
+            response = self.session.get(url, timeout=10)
+            response.raise_for_status()
+            data = response.json()
             
-            # 保存数据
-            save_history_data(lottery_type, history)
-            print(f"更新后数据: {len(history)} 期")
-        else:
-            print("没有新数据")
+            if data.get('resCode') == '000000':
+                # 解析前区和后区号码
+                front_str = data.get('frontWinningNum', '')
+                back_str = data.get('backWinningNum', '')
+                
+                red_balls = [int(x) for x in front_str.split() if x]
+                blue_balls = [int(x) for x in back_str.split() if x]
+                
+                # 解析奖金信息
+                prize_info = []
+                winner_details = data.get('winnerDetails', [])
+                for i, detail in enumerate(winner_details):
+                    level = int(detail.get('awardEtc', i + 1) or (i + 1))
+                    base_winner = detail.get('baseBetWinner', {})
+                    add_winner = detail.get('addToBetWinner', {})
+                    
+                    prize_item = {
+                        'level': level,
+                        'baseCount': int(base_winner.get('awardNum', 0) or 0) if base_winner else 0,
+                        'baseAmount': int(base_winner.get('awardMoney', 0) or 0) if base_winner else 0,
+                        'addCount': int(add_winner.get('awardNum', 0) or 0) if add_winner and isinstance(add_winner, dict) else 0,
+                        'addAmount': int(add_winner.get('awardMoney', 0) or 0) if add_winner and isinstance(add_winner, dict) else 0
+                    }
+                    prize_info.append(prize_item)
+                
+                pool_money = data.get('prizePoolMoney', '0') or '0'
+                if isinstance(pool_money, str):
+                    pool_money = pool_money.replace(',', '')
+                
+                return {
+                    'period': data.get('issue', issue),
+                    'date': data.get('openTime', ''),
+                    'redBalls': red_balls[:5],
+                    'blueBalls': blue_balls[:2],
+                    'sales': int(data.get('saleMoney', 0) or 0),
+                    'poolAmount': int(float(pool_money)) if pool_money else 0,
+                    'week': data.get('week', ''),
+                    'prizeInfo': prize_info,
+                    'firstPrizeAddress': data.get('firstPrizeAddress', ''),
+                    'deadlineDate': data.get('deadlineAwardDate', ''),
+                    'fetchTime': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+                }
+        except Exception as e:
+            print(f"抓取大乐透 {issue} 期失败: {e}")
+        
+        return None
     
-    print("\n" + "=" * 50)
-    print("数据更新完成")
-    print("=" * 50)
+    def generate_ssq_periods(self, count, start_year=None, start_issue=None):
+        """
+        生成双色球期号列表
+        期号格式: YYYYNNN，如 2026012
+        每年最多约150期，年末从 2025150 跳到 2026001
+        
+        根据用户提供的信息：期号范围是 25063 到 26012，25150 是 25 年的最大期数
+        """
+        if start_year is None:
+            start_year = datetime.now().year
+        if start_issue is None:
+            # 根据当前日期估算期号
+            # 双色球每周开奖3次（周二、周四、周日）
+            # 1月31日大约是第12-13期
+            day_of_year = datetime.now().timetuple().tm_yday
+            start_issue = min(int(day_of_year / 2.5) + 1, 12)  # 1月底大约12期
+        
+        periods = []
+        year = start_year
+        issue = start_issue
+        
+        while len(periods) < count:
+            period = f"{year}{str(issue).zfill(3)}"
+            periods.append(period)
+            
+            issue -= 1
+            if issue < 1:
+                year -= 1
+                issue = 150  # 上一年最后一期
+        
+        return periods
+    
+    def generate_dlt_periods(self, count, start_year=None, start_issue=None):
+        """
+        生成大乐透期号列表
+        期号格式: YYNNN，如 26012
+        每年最多约150期，年末从 25150 跳到 26001
+        
+        根据用户提供的信息：期号范围是 25063 到 26012，25150 是 25 年的最大期数
+        """
+        if start_year is None:
+            start_year = datetime.now().year % 100
+        if start_issue is None:
+            # 根据当前日期估算期号
+            # 大乐透每周开奖3次（周一、周三、周六）
+            # 1月31日大约是第12期
+            day_of_year = datetime.now().timetuple().tm_yday
+            start_issue = min(int(day_of_year / 2.5) + 1, 12)  # 1月底大约12期
+        
+        periods = []
+        year = start_year
+        issue = start_issue
+        
+        while len(periods) < count:
+            period = f"{str(year).zfill(2)}{str(issue).zfill(3)}"
+            periods.append(period)
+            
+            issue -= 1
+            if issue < 1:
+                year -= 1
+                issue = 150  # 上一年最后一期
+        
+        return periods
+    
+    def fetch_ssq_history(self, count=10):
+        """
+        抓取双色球历史数据并写入数据库
+        使用批量接口，更高效
+        """
+        print(f"\n开始抓取双色球最近 {count} 期数据...")
+        
+        success_count = 0
+        page_no = 1
+        page_size = min(count, 100)  # 每页最多100条
+        
+        while success_count < count:
+            print(f"正在获取第 {page_no} 页数据...")
+            results = self.fetch_ssq_history_batch(page_size=page_size, page_no=page_no)
+            
+            if not results:
+                print(f"第 {page_no} 页没有数据")
+                break
+            
+            for data in results:
+                if success_count >= count:
+                    break
+                
+                period = data.get('period', '')
+                if insert_lottery_data('ssq', data):
+                    success_count += 1
+                    print(f"成功: {period}")
+                else:
+                    print(f"写入失败或已存在: {period}")
+            
+            page_no += 1
+            time.sleep(0.5)  # 避免请求过快
+        
+        print(f"双色球抓取完成，成功 {success_count} 期")
+        return success_count
+    
+    def fetch_dlt_history(self, count=10):
+        """
+        抓取大乐透历史数据并写入数据库
+        使用批量接口，更高效
+        """
+        print(f"\n开始抓取大乐透最近 {count} 期数据...")
+        
+        success_count = 0
+        page_no = 1
+        page_size = min(count, 30)  # 每页最多30条
+        
+        while success_count < count:
+            print(f"正在获取第 {page_no} 页数据...")
+            results = self.fetch_dlt_history_batch(page_size=page_size, page_no=page_no)
+            
+            if not results:
+                print(f"第 {page_no} 页没有数据")
+                break
+            
+            for data in results:
+                if success_count >= count:
+                    break
+                
+                period = data.get('period', '')
+                if insert_lottery_data('dlt', data):
+                    success_count += 1
+                    print(f"成功: {period}")
+                else:
+                    print(f"写入失败或已存在: {period}")
+            
+            page_no += 1
+            time.sleep(0.5)  # 避免请求过快
+        
+        print(f"大乐透抓取完成，成功 {success_count} 期")
+        return success_count
+    
+    def update_latest(self):
+        """更新最新数据"""
+        print("\n更新最新数据...")
+        self.fetch_ssq_history(count=5)
+        self.fetch_dlt_history(count=5)
+        print("更新完成")
 
 
-def init_history_data(lottery_type, start_issue=None, count=100):
-    """
-    初始化历史数据（首次运行时使用）
-    从指定期号开始向前获取
+def main():
+    """主函数"""
+    init_database()
     
-    Args:
-        lottery_type: 彩票类型
-        start_issue: 起始期号（可选，默认从最新期号开始）
-        count: 获取期数
-    """
-    print(f"初始化 {LOTTERY_CONFIG[lottery_type]['name']} 历史数据...")
+    fetcher = LotteryFetcher()
     
-    results = []
+    ssq_count = get_data_count('ssq')
+    dlt_count = get_data_count('dlt')
     
-    # 确定起始期号
-    if start_issue:
-        year, issue_num = parse_issue(lottery_type, start_issue)
+    print(f"当前数据库:")
+    print(f"  双色球: {ssq_count} 期")
+    print(f"  大乐透: {dlt_count} 期")
+    
+    if ssq_count < 50:
+        fetcher.fetch_ssq_history(count=100)
     else:
-        # 使用估算的最新期号
-        latest_issue = get_latest_issue(lottery_type)
-        year, issue_num = parse_issue(lottery_type, latest_issue)
+        fetcher.fetch_ssq_history(count=10)
     
-    print(f"从期号 {format_issue(lottery_type, year, issue_num)} 开始向前获取")
+    if dlt_count < 50:
+        fetcher.fetch_dlt_history(count=100)
+    else:
+        fetcher.fetch_dlt_history(count=10)
     
-    attempts = 0
-    max_attempts = count + 50  # 多尝试一些
-    
-    while len(results) < count and attempts < max_attempts:
-        attempts += 1
-        
-        # 格式化当前期号
-        issue = format_issue(lottery_type, year, issue_num)
-        
-        print(f"正在获取期号: {issue}")
-        data = fetch_draw_data(lottery_type, issue)
-        
-        if data:
-            results.append(data)
-            print(f"成功: {issue}")
-        
-        # 获取上一期
-        year, issue_num = get_prev_issue(lottery_type, year, issue_num)
-        
-        time.sleep(0.5)
-    
-    # 按期号排序（降序）
-    results.sort(key=lambda x: x['period'], reverse=True)
-    
-    # 保存数据
-    save_history_data(lottery_type, results)
-    print(f"初始化完成，共获取 {len(results)} 期数据")
+    print(f"\n最终数据库统计:")
+    print(f"  双色球: {get_data_count('ssq')} 期")
+    print(f"  大乐透: {get_data_count('dlt')} 期")
 
 
 if __name__ == '__main__':
-    import sys
-    
-    if len(sys.argv) > 1:
-        command = sys.argv[1]
-        
-        if command == 'init':
-            # 初始化所有历史数据
-            # 可以指定起始期号：python lottery_fetcher.py init ssq 2026013
-            if len(sys.argv) >= 4:
-                lottery_type = sys.argv[2]
-                start_issue = sys.argv[3]
-                count = int(sys.argv[4]) if len(sys.argv) >= 5 else 100
-                init_history_data(lottery_type, start_issue, count)
-            else:
-                # 默认初始化，使用当前已知的最新期号
-                # 双色球最新期号：2026013
-                # 大乐透最新期号：26012
-                print("初始化双色球数据（从 2026013 开始）...")
-                init_history_data('ssq', '2026013', 100)
-                print("\n初始化大乐透数据（从 26012 开始）...")
-                init_history_data('dlt', '26012', 100)
-        
-        elif command == 'update':
-            # 更新最新数据
-            update_all_data()
-        
-        elif command == 'fetch':
-            # 获取指定期号
-            if len(sys.argv) >= 4:
-                lottery_type = sys.argv[2]
-                issue = sys.argv[3]
-                data = fetch_draw_data(lottery_type, issue)
-                if data:
-                    print(json.dumps(data, ensure_ascii=False, indent=2))
-                else:
-                    print(f"未能获取期号 {issue} 的数据")
-            else:
-                print("用法: python lottery_fetcher.py fetch <ssq|dlt> <期号>")
-                print("示例:")
-                print("  python lottery_fetcher.py fetch ssq 2026013")
-                print("  python lottery_fetcher.py fetch dlt 26012")
-        
-        else:
-            print("未知命令")
-            print("用法:")
-            print("  python lottery_fetcher.py init                        - 初始化历史数据（使用默认起始期号）")
-            print("  python lottery_fetcher.py init <ssq|dlt> <期号> [数量] - 从指定期号初始化")
-            print("  python lottery_fetcher.py update                      - 更新最新数据")
-            print("  python lottery_fetcher.py fetch <ssq|dlt> <期号>      - 获取指定期号")
-            print("")
-            print("期号格式说明:")
-            print("  双色球(ssq): 完整年份+3位序号，如 2026013, 2025150")
-            print("  大乐透(dlt): 年份后两位+3位序号，如 26012, 25150")
-    else:
-        # 默认更新数据
-        update_all_data()
+    main()

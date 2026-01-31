@@ -3,39 +3,26 @@
 """
 彩票数据API服务器
 提供RESTful API供小程序调用
+从数据库读取数据，支持定时更新
 """
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS
-import json
-import os
+import threading
+import time
+import schedule
+from datetime import datetime
+
+from database import (
+    init_database, 
+    get_lottery_history, 
+    get_lottery_by_period,
+    get_latest_period,
+    get_data_count
+)
 
 app = Flask(__name__)
 CORS(app)  # 允许跨域请求
-
-# 数据目录
-DATA_DIR = './data'
-SSQ_DATA_FILE = os.path.join(DATA_DIR, 'ssq_history.json')
-DLT_DATA_FILE = os.path.join(DATA_DIR, 'dlt_history.json')
-
-
-def load_data(lottery_type):
-    """加载彩票数据"""
-    if lottery_type == 'ssq':
-        data_file = SSQ_DATA_FILE
-    elif lottery_type == 'dlt':
-        data_file = DLT_DATA_FILE
-    else:
-        return []
-    
-    if os.path.exists(data_file):
-        try:
-            with open(data_file, 'r', encoding='utf-8') as f:
-                return json.load(f)
-        except Exception as e:
-            print(f"加载数据失败: {e}")
-            return []
-    return []
 
 
 def success_response(data, message="成功"):
@@ -64,17 +51,21 @@ def get_history():
     参数:
         lotteryType: 彩票类型 (ssq/dlt)
         count: 获取期数 (默认100)
+        offset: 偏移量 (默认0)
     """
     lottery_type = request.args.get('lotteryType', 'ssq')
     count = int(request.args.get('count', 100))
+    offset = int(request.args.get('offset', 0))
     
-    data = load_data(lottery_type)
+    if lottery_type not in ['ssq', 'dlt']:
+        return error_response('无效的彩票类型')
+    
+    data = get_lottery_history(lottery_type, count, offset)
     
     if not data:
         return error_response('暂无数据')
     
-    # 返回指定期数
-    return success_response(data[:count])
+    return success_response(data)
 
 
 @app.route('/api/lottery/latest', methods=['GET'])
@@ -89,7 +80,10 @@ def get_latest():
     lottery_type = request.args.get('lotteryType', 'ssq')
     last_period = request.args.get('lastPeriod', '')
     
-    data = load_data(lottery_type)
+    if lottery_type not in ['ssq', 'dlt']:
+        return error_response('无效的彩票类型')
+    
+    data = get_lottery_history(lottery_type, 1)
     
     if not data:
         return error_response('暂无数据')
@@ -119,46 +113,15 @@ def get_draw():
     if not issue:
         return error_response('请提供期号')
     
-    data = load_data(lottery_type)
+    if lottery_type not in ['ssq', 'dlt']:
+        return error_response('无效的彩票类型')
     
-    # 查找指定期号
-    for item in data:
-        if item['period'] == issue:
-            return success_response(item)
-    
-    return error_response('未找到该期数据')
-
-
-@app.route('/api/lottery/range', methods=['GET'])
-def get_range():
-    """
-    获取指定范围的开奖数据
-    
-    参数:
-        lotteryType: 彩票类型 (ssq/dlt)
-        startPeriod: 起始期号
-        endPeriod: 结束期号
-    """
-    lottery_type = request.args.get('lotteryType', 'ssq')
-    start_period = request.args.get('startPeriod', '')
-    end_period = request.args.get('endPeriod', '')
-    
-    data = load_data(lottery_type)
+    data = get_lottery_by_period(lottery_type, issue)
     
     if not data:
-        return error_response('暂无数据')
+        return error_response('未找到该期数据')
     
-    # 筛选范围内的数据
-    result = []
-    for item in data:
-        period = item['period']
-        if start_period and period < start_period:
-            continue
-        if end_period and period > end_period:
-            continue
-        result.append(item)
-    
-    return success_response(result)
+    return success_response(data)
 
 
 @app.route('/api/lottery/statistics', methods=['GET'])
@@ -173,13 +136,13 @@ def get_statistics():
     lottery_type = request.args.get('lotteryType', 'ssq')
     periods = int(request.args.get('periods', 30))
     
-    data = load_data(lottery_type)
+    if lottery_type not in ['ssq', 'dlt']:
+        return error_response('无效的彩票类型')
+    
+    data = get_lottery_history(lottery_type, periods)
     
     if not data:
         return error_response('暂无数据')
-    
-    # 取指定期数进行统计
-    data = data[:periods]
     
     # 统计红球出现次数
     red_count = {}
@@ -201,7 +164,7 @@ def get_statistics():
     cold_numbers = [{'num': k, 'count': v} for k, v in red_sorted[-6:]]
     
     return success_response({
-        'periods': periods,
+        'periods': len(data),
         'redCount': dict(red_count),
         'blueCount': dict(blue_count),
         'hotNumbers': hot_numbers,
@@ -209,27 +172,117 @@ def get_statistics():
     })
 
 
+@app.route('/api/lottery/refresh', methods=['POST'])
+def refresh_data():
+    """
+    手动触发数据更新
+    """
+    try:
+        from lottery_fetcher import LotteryFetcher
+        
+        lottery_type = request.json.get('lotteryType', 'all') if request.json else 'all'
+        
+        fetcher = LotteryFetcher()
+        
+        result = {'ssq': 0, 'dlt': 0}
+        
+        if lottery_type == 'all' or lottery_type == 'ssq':
+            result['ssq'] = fetcher.fetch_ssq_history(count=10)
+        
+        if lottery_type == 'all' or lottery_type == 'dlt':
+            result['dlt'] = fetcher.fetch_dlt_history(count=10)
+        
+        return success_response(result, '数据更新成功')
+    except Exception as e:
+        return error_response(f'数据更新失败: {str(e)}')
+
+
 @app.route('/health', methods=['GET'])
 def health_check():
     """健康检查"""
-    return success_response({'status': 'ok'})
+    ssq_count = get_data_count('ssq')
+    dlt_count = get_data_count('dlt')
+    ssq_latest = get_latest_period('ssq')
+    dlt_latest = get_latest_period('dlt')
+    
+    return success_response({
+        'status': 'ok',
+        'ssq': {
+            'count': ssq_count,
+            'latest_period': ssq_latest
+        },
+        'dlt': {
+            'count': dlt_count,
+            'latest_period': dlt_latest
+        },
+        'timestamp': datetime.now().isoformat()
+    })
+
+
+def update_lottery_data():
+    """定时更新彩票数据"""
+    print(f"\n[{datetime.now()}] 开始定时更新数据...")
+    try:
+        from lottery_fetcher import LotteryFetcher
+        fetcher = LotteryFetcher()
+        
+        # 更新最近10期数据
+        ssq_count = fetcher.fetch_ssq_history(count=10)
+        dlt_count = fetcher.fetch_dlt_history(count=10)
+        
+        print(f"[{datetime.now()}] 数据更新完成: 双色球 {ssq_count} 期, 大乐透 {dlt_count} 期")
+    except Exception as e:
+        print(f"[{datetime.now()}] 数据更新失败: {e}")
+
+
+def run_scheduler():
+    """运行定时任务调度器"""
+    # 双色球开奖时间：周二、周四、周日 21:15
+    # 大乐透开奖时间：周一、周三、周六 21:10
+    # 设置在开奖后30分钟更新数据
+    
+    # 每天 21:45 更新数据（覆盖所有开奖日）
+    schedule.every().day.at("21:45").do(update_lottery_data)
+    
+    # 每天早上 8:00 也更新一次，确保数据最新
+    schedule.every().day.at("08:00").do(update_lottery_data)
+    
+    print("定时任务已启动:")
+    print("  - 每天 21:45 更新数据")
+    print("  - 每天 08:00 更新数据")
+    
+    while True:
+        schedule.run_pending()
+        time.sleep(60)  # 每分钟检查一次
 
 
 if __name__ == '__main__':
-    # 确保数据目录存在
-    os.makedirs(DATA_DIR, exist_ok=True)
+    # 初始化数据库
+    init_database()
     
     print("=" * 50)
     print("彩票数据API服务器")
     print("=" * 50)
+    
+    # 显示数据库状态
+    ssq_count = get_data_count('ssq')
+    dlt_count = get_data_count('dlt')
+    print(f"\n数据库状态:")
+    print(f"  双色球: {ssq_count} 期")
+    print(f"  大乐透: {dlt_count} 期")
+    
     print("\n可用接口:")
-    print("  GET /api/lottery/history   - 获取历史数据")
-    print("  GET /api/lottery/latest    - 获取最新数据")
-    print("  GET /api/lottery/draw      - 获取指定期号")
-    print("  GET /api/lottery/range     - 获取范围数据")
-    print("  GET /api/lottery/statistics - 获取统计数据")
-    print("  GET /health                - 健康检查")
+    print("  GET  /api/lottery/history    - 获取历史数据")
+    print("  GET  /api/lottery/latest     - 获取最新数据")
+    print("  GET  /api/lottery/draw       - 获取指定期号")
+    print("  GET  /api/lottery/statistics - 获取统计数据")
+    print("  POST /api/lottery/refresh    - 手动更新数据")
+    print("  GET  /health                 - 健康检查")
     print("\n")
     
+    # 启动定时任务线程
+    scheduler_thread = threading.Thread(target=run_scheduler, daemon=True)
+    scheduler_thread.start()
+    
     # 启动服务器
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=True, use_reloader=False)

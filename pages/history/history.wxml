@@ -95,7 +95,7 @@
         </view>
         <view class="stat-item">
           <text class="stat-label">一等奖</text>
-          <text class="stat-value text-primary">{{item.prizeInfo.first.count}}注</text>
+          <text class="stat-value text-primary">{{util.getPrizeCount(item.prizeInfo, 1)}}注</text>
         </view>
       </view>
     </view>
