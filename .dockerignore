@@ -1,0 +1,59 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.env
+.venv
+
+# 小程序相关（不需要打包到后端镜像）
+pages/
+components/
+images/
+utils/
+services/
+app.js
+app.wxss
+
+# 项目配置文件
+project.config.json
+project.private.config.json
+sitemap.json
+.eslintrc.js
+app.json
+
+# 数据库文件（运行时生成）
+server/lottery.db
+
+# 文档（保留 server/README.md）
+README.md
+
+# 测试文件
+test/
+tests/
+*_test.py
+test_*.py
+
+# 临时文件
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# npm 相关
+node_modules/
+miniprogram_npm/
+package*.json
